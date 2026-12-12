@@ -96,12 +96,11 @@ export function WorkFolders(){
     <div className="wf-reading-status"><div className="wf-progress" role="progressbar" aria-label="Reading progress" aria-valuenow={Math.round(progress*100)} aria-valuemin={0} aria-valuemax={100}><span style={{width:`${progress*100}%`}}/></div><span>{progress>=.995?`✓ End · ${minutes} min`:`${Math.max(1,Math.ceil(minutes*(1-progress)))} min left`}</span></div>
     <div className="wf-reading-window" data-at-start={progress<.01} data-at-end={progress>=.995}>
      <div className="wf-reading-scroll" ref={scrollRef} onScroll={updateProgress} tabIndex={0} aria-label="Story text">
-      <div className="wf-reader-mast"><span>{story.category}</span><h2 id="wf-story-title">{story.title}</h2><small>BY AISHA ONOLA</small><div className="wf-story-tags" aria-label="Skills demonstrated">{story.tags.map(tag=><span key={tag}>#{tag}</span>)}</div></div>
+      <div className="wf-reader-mast"><span>{story.category}</span><h2 id="wf-story-title">{story.title}</h2><small>BY AISHA ONOLA</small><div className="wf-story-tags" aria-label="Skills demonstrated">{story.tags.map((tag,i)=><span key={tag} className={`wf-tag wf-tag-${i}`}>#{tag}</span>)}</div></div>
       <article className="wf-reader-body">{story.paragraphs.map((p,i)=><p key={i}>{p}</p>)}</article>
-      <footer className="wf-reader-footer"><span>ALSO IN THIS FOLDER</span><button type="button" onClick={()=>setReading({folder:reading.folder,file:1-reading.file})}>Read {next.title} <span aria-hidden="true">↗</span></button></footer>
+      <footer className="wf-reader-footer"><span>ALSO IN THIS FOLDER</span><button type="button" className={`wf-file-${next.color}`} onClick={()=>setReading({folder:reading.folder,file:1-reading.file})}>Read {next.title} <span aria-hidden="true">↗</span></button></footer>
      </div>
     </div>
-    <button type="button" className="wf-back-link" onClick={()=>setReading(null)}>Back to folder</button>
    </div>
   </dialog>}
  </div>
