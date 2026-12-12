@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/ventures", "destination": "/index.html" },
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/writing", "destination": "/index.html" },
+    { "source": "/things", "destination": "/index.html" },
+    { "source": "/calendar", "destination": "/index.html" },
+    { "source": "/speaking", "destination": "/index.html" }
+  ]
+}

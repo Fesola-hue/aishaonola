@@ -1,0 +1,115 @@
+/* A pocket camera, then a scattered strip of contact prints. */
+.about-edition .side-inner>.about-camera-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.camera-gallery{--camera-paper:#fffbf3;--camera-ink:#431c30;position:relative;margin:-5px auto 56px;max-width:960px;color:var(--camera-ink)}
+.camera-scene{height:420px;position:relative;display:flex;justify-content:center;align-items:center;isolation:isolate}
+.digicam{position:absolute;left:50%;top:50%;width:244px;height:148px;padding:0;transform:translate(-50%,-50%) rotate(-3deg);background:none;border:0;cursor:pointer;z-index:3;transition:top .8s cubic-bezier(.18,.8,.2,1),transform .8s cubic-bezier(.18,.8,.2,1);filter:drop-shadow(0 17px 17px #34202c35)}
+.digicam-top{position:absolute;left:20px;right:18px;top:-9px;height:14px;background:#9b9694;border-radius:7px 7px 0 0;display:flex;align-items:flex-start;justify-content:space-between;padding:0 16px}
+.digicam-top i{width:25px;height:8px;border-radius:5px;background:linear-gradient(#f9f3ec,#5f5a59);position:relative;top:-4px}.digicam-top i:first-child{width:14px;top:0}
+.digicam-shell{position:absolute;inset:0;overflow:hidden;border:1px solid #8b8582;border-radius:19px 22px 17px 15px;background:linear-gradient(160deg,#f8f5ef 0%,#c6c0b8 34%,#eee7e0 51%,#a39e99 100%);box-shadow:inset 0 2px 1px #fff,inset 0 -3px 3px #6b6361;display:block}
+.digicam-mark{position:absolute;left:15px;top:17px;font:600 15px/1 "Instrument Serif",serif;color:#2d272a;letter-spacing:-.05em}.digicam-mark span{font:7px/1 sans-serif;vertical-align:super;margin-left:2px}
+.digicam-flash{position:absolute;right:18px;top:14px;width:44px;height:22px;border:2px solid #817b77;border-radius:4px;background:linear-gradient(90deg,#c9d5d5,#fffcf1,#a9b7b5);display:flex;gap:4px;padding:3px;box-shadow:inset 0 1px 4px #231d2040}.digicam-flash i{flex:1;background:#d9dfdc;border-left:1px solid #fff}
+.digicam-sensor{position:absolute;right:73px;top:19px;width:8px;height:8px;border-radius:50%;background:#30282c;border:2px solid #aaa09a}
+.digicam-grip{position:absolute;right:0;top:47px;bottom:0;width:51px;border-radius:15px 0 0 0;background:repeating-linear-gradient(100deg,#403a3a 0 2px,#484141 2px 4px);box-shadow:inset 3px 0 5px #29232466}
+.digicam-lens{position:absolute;left:47%;top:56%;width:105px;height:105px;transform:translate(-50%,-50%);border-radius:50%;background:repeating-radial-gradient(circle,#464247 0 3px,#8c8587 4px 5px,#242127 6px 8px);border:2px solid #5f555a;box-shadow:0 4px 7px #40323770,inset 0 0 0 3px #c5bec0;display:grid;place-items:center}
+.digicam-lens>span{width:73%;height:73%;border-radius:50%;background:radial-gradient(circle at 35% 25%,#7e8097 0%,#313147 16%,#161820 33%,#343c4a 46%,#191820 65%);border:5px solid #17151a;box-shadow:inset 0 0 0 2px #716778;position:relative}
+.digicam-lens i{position:absolute;top:21%;left:22%;width:12px;height:8px;border-radius:50%;background:#d0c6f098;filter:blur(1px);transform:rotate(-30deg)}
+.digicam-lens b{position:absolute;right:19%;bottom:20%;width:6px;height:6px;border-radius:50%;background:#9c6a9388}
+.digicam-model{position:absolute;left:12px;bottom:10px;color:#3a3336;font:7px/1 "JetBrains Mono",monospace}.digicam-light{position:absolute;right:15px;bottom:13px;width:7px;height:7px;border-radius:50%;background:#91bb72;box-shadow:0 0 6px #c9f498}
+.digicam:focus-visible{outline:2px solid #70283f;outline-offset:10px;border-radius:20px}
+.camera-gallery.is-released .digicam{top:79%;transform:translate(-50%,-50%) rotate(-4deg) scale(.70)}
+.camera-photo-rail{position:absolute;top:3%;left:0;right:0;height:288px;display:flex;align-items:center;gap:15px;padding:18px max(15px,calc((100% - 225px)/2));overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-inline:contain;pointer-events:none;visibility:hidden}
+.camera-photo-rail::-webkit-scrollbar{display:none}
+.camera-gallery.is-released .camera-photo-rail{pointer-events:auto;visibility:visible}
+.camera-print{flex:0 0 210px;min-width:0;height:248px;padding:8px 8px 10px;margin:0;background:var(--camera-paper);color:var(--camera-ink);box-shadow:2px 4px 10px #36232924;border:1px solid #b8a9a03b;scroll-snap-align:center;transform:translateY(170px) scale(.17) rotate(var(--photo-tilt));opacity:0;--photo-tilt:-5deg;--photo-rise:0px}
+.camera-print:nth-child(2n){--photo-tilt:4deg;--photo-rise:12px}.camera-print:nth-child(3n){--photo-tilt:-2deg;--photo-rise:-9px}
+.camera-print:nth-child(4){--photo-tilt:7deg}
+.camera-print-image{height:calc(100% - 25px);overflow:hidden;background:#ddcfd1}
+.camera-print-image img{width:100%;height:100%;object-fit:cover}
+.camera-print figcaption{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:8px;font:9px/1.3 "JetBrains Mono",monospace;letter-spacing:.01em;white-space:nowrap}
+.camera-print figcaption span{color:#a75c7b}
+.camera-gallery.is-released .camera-print{animation:camera-eject .62s cubic-bezier(.16,1,.3,1) calc(var(--photo-index)*90ms + 140ms) both}
+@keyframes camera-eject{0%{opacity:0;transform:translateY(170px) scale(.17) rotate(0)}45%{opacity:1}100%{opacity:1;transform:translateY(var(--photo-rise)) rotate(var(--photo-tilt))}}
+.camera-controls{display:flex;align-items:center;justify-content:space-between;font:9px/1.5 "JetBrains Mono",monospace;color:#795968;opacity:0;pointer-events:none;transition:opacity .35s}
+.camera-gallery.is-released .camera-controls{opacity:1;pointer-events:auto;transition-delay:.7s}
+.camera-controls>div{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.camera-controls button{width:39px;height:39px;border-radius:50%;border:1px solid #bca4ad;background:none;color:#70283f;cursor:pointer;font:18px/1 "Instrument Sans",sans-serif}
+.camera-controls button:disabled{opacity:.35;cursor:default}
+.about-inline-edition .about-story-new{padding-top:16px;margin-top:0}
+.about-story-new .about-bio-label{justify-content:flex-start}
+html[data-mode=dark] .camera-gallery{--camera-paper:#f5eddf;--camera-ink:#431c30}
+html[data-mode=dark] .camera-controls{color:#e9abc5}
+html[data-mode=dark] .camera-controls button{color:#e9abc5;border-color:#644858}
+@media(min-width:820px){.camera-photo-rail{padding-inline:max(15px,calc((100% - 225px)/2));gap:23px}}
+@media(max-width:719px){.camera-gallery{margin:0 -6px 39px}.camera-scene{height:335px}.digicam{width:210px;height:128px}.digicam-lens{width:92px;height:92px}.camera-photo-rail{height:228px;top:0;gap:12px;padding-inline:calc((100% - 168px)/2)}.camera-print{flex-basis:168px;height:197px;padding:7px 7px 9px}.camera-print figcaption{font-size:8px}.camera-gallery.is-released .digicam{top:79%;transform:translate(-50%,-50%) rotate(-4deg) scale(.66)}.camera-controls{padding:0 5px;gap:6px;font-size:8px}.camera-controls>div{gap:7px}.camera-controls button{width:37px;height:37px}.about-inline-edition .about-story-new{padding-top:0}.about-story-new .about-bio-label{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.camera-gallery.is-released .camera-print{animation:none;opacity:1;transform:rotate(var(--photo-tilt)) translateY(var(--photo-rise))}.digicam,.camera-controls{transition:none}}
+.camera-photo-rail{padding-inline:max(15px,calc((100% - 210px)/2))}
+@media(max-width:719px){.camera-photo-rail{padding-inline:calc((100% - 168px)/2)}}
+.camera-print:nth-child(3n+1){--eject-x:64px}.camera-print:nth-child(3n+2){--eject-x:-40px}.camera-print:nth-child(3n){--eject-x:0px}
+@keyframes camera-eject{0%{opacity:0;transform:translate(var(--eject-x,0),170px) scale(.17) rotate(0)}45%{opacity:1}100%{opacity:1;transform:translateY(var(--photo-rise)) rotate(var(--photo-tilt))}}
+
+/* The camera is an opening scene, not a permanent ornament. */
+.camera-gallery .camera-scene{height:288px}
+.camera-gallery .camera-photo-rail{top:0;height:100%;visibility:visible;pointer-events:auto;scroll-snap-type:x proximity}
+.camera-gallery .camera-print{opacity:1;transform:translateY(var(--photo-rise)) rotate(var(--photo-tilt))}
+.camera-gallery .camera-controls{opacity:1;pointer-events:auto;margin-top:12px}
+.camera-gallery:not(.camera-done) .camera-scene,.camera-gallery:not(.camera-done) .camera-controls{visibility:hidden}
+.camera-opening{position:fixed;inset:0;z-index:99999;background:#f5f1e8;overflow:hidden;isolation:isolate;touch-action:none}
+html[data-mode=dark] .camera-opening{background:#151015}
+.camera-opening .digicam{top:50%;z-index:3;cursor:default;pointer-events:none}
+.camera-opening .camera-print{position:absolute;left:var(--flight-x);top:var(--flight-y);width:var(--flight-w);height:var(--flight-h);opacity:0;z-index:2;animation:photo-fly .85s cubic-bezier(.18,.76,.29,1) calc(var(--photo-index)*115ms) both;will-change:transform,opacity}
+@keyframes photo-fly{
+ 0%{opacity:0;transform:translate(calc(50vw - var(--flight-x) - 50%),calc(50dvh - var(--flight-y) - 50%)) rotate(0deg) scale(.06)}
+ 14%{opacity:1;transform:translate(calc(50vw - var(--flight-x) - 50%),calc(50dvh - var(--flight-y) - 50% - 55px)) rotate(-8deg) scale(.25)}
+ 67%{opacity:1;transform:translate(-50%,calc(-50% - 16px)) rotate(calc(var(--photo-tilt) + 9deg)) scale(1.03)}
+ 100%{opacity:1;transform:translate(-50%,-50%) rotate(var(--photo-tilt)) scale(1)}
+}
+.opening-exit{animation:camera-curtain .44s ease both}
+.opening-exit .digicam{animation:camera-leave .4s ease-in both}
+@keyframes camera-leave{to{transform:translate(-50%,120%) scale(.65) rotate(10deg);opacity:0}}
+@keyframes camera-curtain{to{opacity:0}}
+.camera-skip{position:absolute;right:20px;bottom:22px;border:0;background:none;color:#795968;font:11px/1.5 "JetBrains Mono",monospace;opacity:.6;cursor:pointer;padding:12px}
+html[data-mode=dark] .camera-skip{color:#e9abc5}
+.about-reveal-content{visibility:hidden;opacity:0;transform:translateY(34px)}
+.about-reveal-content.is-visible{visibility:visible;animation:about-rise .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes about-rise{to{opacity:1;transform:translateY(0)}}
+@media(max-width:719px){.camera-gallery .camera-scene{height:228px}.camera-gallery{margin-bottom:35px}}
+@media(prefers-reduced-motion:reduce){.camera-opening{display:none}.about-reveal-content.is-visible{animation:none;opacity:1;transform:none}}
+.camera-gallery:not(.camera-done) .camera-photo-rail{scroll-snap-type:none}
+.camera-gallery.camera-exit .camera-scene,.camera-gallery.camera-exit .camera-controls{visibility:visible}
+.camera-skip:not(:focus-visible){position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Frameless snapshots with a compact photographic fan. */
+.camera-gallery{--snapshot-w:clamp(155px,19vw,210px);--snapshot-h:calc(var(--snapshot-w)*1.1);--snapshot-overlap:clamp(24px,5vw,65px);margin-bottom:32px}
+.camera-gallery .camera-scene{height:calc(var(--snapshot-h) + 72px)}
+.camera-gallery .camera-photo-rail{padding:22px calc((100% - var(--snapshot-w))/2) 32px;gap:0;align-items:center;isolation:isolate;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.camera-gallery .camera-print,.camera-opening .camera-print{padding:0;border:0;background:transparent;border-radius:13px;overflow:hidden;box-shadow:0 3px 14px #291c3026;flex:0 0 var(--snapshot-w);height:var(--snapshot-h);width:var(--snapshot-w)}
+.camera-gallery .camera-print+.camera-print{margin-inline-start:calc(-1*var(--snapshot-overlap))}
+.camera-gallery .camera-print{z-index:var(--photo-depth);transition:transform .32s ease;transform:translateY(var(--photo-rise)) rotate(var(--photo-tilt));}
+.camera-gallery .camera-print.is-current{transform:translateY(-9px) scale(1.04);z-index:7}
+.camera-print-image{height:100%;width:100%;border-radius:inherit}
+.camera-print-image img{display:block;object-fit:cover}
+.camera-print-2 img{object-position:50% 23%}
+.camera-opening .camera-print{width:var(--flight-w);height:var(--flight-h);z-index:var(--photo-depth)}
+.camera-opening .digicam{z-index:10}
+.camera-gallery .camera-controls{justify-content:center;margin-top:4px}
+.camera-gallery .camera-controls>span{display:none}
+.camera-gallery .camera-controls button{width:32px;height:32px;border-color:transparent}
+@media(max-width:719px){.camera-gallery{--snapshot-w:clamp(116px,39vw,160px);--snapshot-overlap:calc(var(--snapshot-w)*.38);margin-bottom:26px}.camera-gallery .camera-scene{height:calc(var(--snapshot-h) + 62px)}.camera-gallery .camera-photo-rail{padding-block:18px 27px}}
+.camera-gallery.camera-done .camera-photo-rail{scroll-snap-type:none;scroll-behavior:auto}
+
+/* Once the snapshots land, each occupies its own place in the moving strip. */
+.camera-gallery{--snapshot-w:clamp(145px,21vw,220px);--snapshot-h:var(--snapshot-w);margin-bottom:28px}
+.camera-gallery .camera-scene{height:calc(var(--snapshot-h) + 42px)}
+.camera-gallery .camera-photo-rail{gap:15px;padding:16px 8px;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
+.camera-gallery .camera-print+.camera-print{margin-inline-start:0}
+.camera-gallery .camera-print,.camera-gallery .camera-print.is-current{transform:none;transition:none;z-index:auto;box-shadow:0 4px 16px #291c301c}
+.camera-print-0 img{object-position:50% 23%}
+.camera-opening .camera-print{--photo-tilt:0deg!important}
+@media(max-width:719px){.camera-gallery{--snapshot-w:calc((100vw - 65px)/2);margin-bottom:35px}.camera-gallery .camera-scene{height:calc(var(--snapshot-h) + 35px)}.camera-gallery .camera-photo-rail{gap:12px;padding:10px 6px}}
+.ruby-open-link{border:0;background:none;color:inherit;font:11px/1.5 "Instrument Sans",sans-serif;padding:4px 0;cursor:pointer;text-decoration:underline}
+.about-story-new mark{background:#dce2b9;color:#47362c;padding:1px 3px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.about-story-new mark.about-pink-mark{background:#e4c6d1;color:#431c30}
+.about-inline-note{display:inline-block;margin-inline:4px;color:#a24e6e;font:600 1.12em/1.05 "Caveat",cursive;transform:rotate(-4deg);white-space:normal;vertical-align:baseline}
+html[data-mode=dark] .about-inline-note{color:#e9a8c1}
+.camera-gallery.camera-done .camera-photo-rail{scroll-snap-type:none!important;scroll-behavior:auto!important;touch-action:pan-x pan-y}
+

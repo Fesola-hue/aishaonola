@@ -1,0 +1,300 @@
+/* Two distinct destinations, each with a bespoke visual language. */
+.things-edition,.writing-edition{background:#f5f1e8;color:#33252b}
+.things-edition>header,.writing-edition>header{border-color:#c9acae}
+.things-edition>header a,.writing-edition>header a,.things-edition>header span,.writing-edition>header span{color:#70283f}
+.things-edition .side-inner,.writing-edition .side-inner{max-width:810px;margin-top:34px}
+.things-edition .side-inner h1,.writing-edition .side-inner h1{font:400 clamp(2.5rem,8vw,4.3rem)/1.05 "Redaction 35","Fraunces",Georgia,serif;color:#431c30;letter-spacing:-.04em;margin:0 0 12px}
+.things-edition .things-intro,.writing-edition .library-intro{color:#65525b;font-size:14px;line-height:1.6}
+.things-patchwork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:26px;isolation:isolate}
+.things-patchwork .things-tile{position:relative;min-width:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:10px;padding:18px 16px;color:#302329;text-decoration:none;min-height:208px;overflow:hidden;isolation:isolate;box-sizing:border-box}
+.things-tile::before{position:absolute;inset:0;content:"";background:var(--tile);z-index:-1;clip-path:polygon(0 0,100% 0,98% 22%,96% 37%,99% 55%,97% 76%,100% 100%,74% 97%,48% 96%,23% 98%,0 100%,2% 77%,1% 53%,3% 29%)}
+.things-patchwork .friend-tile{--tile:#e9a6c1}.things-patchwork .malt-tile{--tile:#dfca78}.things-patchwork .ngl-tile{--tile:#9eb7dc;grid-column:1/-1;min-height:148px}.things-patchwork .yap-tile{--tile:#b0c287;grid-column:1/-1;min-height:137px}
+.things-tile .tile-index{font:10px/1.4 "JetBrains Mono",monospace;color:#5f4a4a}.things-tile strong{font:600 clamp(20px,5vw,29px)/1.11 "Instrument Sans",sans-serif;letter-spacing:-.04em;max-width:85%;margin-top:auto}.things-tile small{font:12px/1.4 "Instrument Sans",sans-serif;color:#54434b}.tile-art{position:absolute;right:12px;top:22px;font:500 65px/1 "Instrument Serif",serif;color:#5b39494a;pointer-events:none}.tile-art svg{width:64px;height:64px}.ngl-tile .tile-art,.yap-tile .tile-art{right:22px;top:24px}.things-tile:hover::before{filter:saturate(1.1)}.things-patchwork a:active{transform:scale(.98)}.things-patchwork a{transition:transform .2s}.things-patchwork a:focus-visible{outline:2px solid #70283f;outline-offset:2px}
+@media(min-width:720px){.things-patchwork{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,145px);gap:8px}.things-patchwork .friend-tile,.things-patchwork .malt-tile{grid-row:span 2;min-height:0;padding:24px 18px}.things-patchwork .ngl-tile,.things-patchwork .yap-tile{grid-column:span 2;min-height:0;padding:18px 22px}.things-tile .tile-art{right:14px;top:48px}.ngl-tile .tile-art,.yap-tile .tile-art{top:22px}.things-tile strong{max-width:85%}}
+/* Bound volumes, with real cloth-like covers, paper lower halves and a spine. */
+.library-shelf{margin-top:33px}.library-shelf-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:15px}.writing-edition .side-inner .library-shelf-heading h2{font:500 22px/1.1 "Instrument Sans",sans-serif;color:#431c30;letter-spacing:-.035em;margin:0 0 5px}.library-shelf-heading span{font:10px/1.4 "JetBrains Mono",monospace;color:#795968;text-transform:uppercase}.library-books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:end;padding:8px 6px 7px}
+.library-book{display:flex;flex-direction:column;position:relative;min-width:0;min-height:0;aspect-ratio: .78;border:0;padding:0;text-align:left;border-radius:5px 8px 8px 5px;background:#fdfbf5;color:#302329;box-shadow:3px 5px 0 #d7d0c4,5px 8px 12px #40302918,0 0 0 1px #362b2916;cursor:pointer;overflow:hidden;transition:transform .28s,box-shadow .28s}
+.library-book::after{content:"";position:absolute;inset:0 auto 0 0;width:10px;background:linear-gradient(90deg,#0003,#fff5 22%,#0002 50%,transparent);pointer-events:none}
+.library-book:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:3px 7px 0 #d7d0c4,5px 12px 16px #4030292a,0 0 0 1px #362b2916}
+.book-tone-0{--cover:#8db9b6;--ink:#213c3b}.book-tone-1{--cover:#a74253;--ink:#fff4ed}.book-tone-2{--cover:#e4c571;--ink:#443423}.book-tone-3{--cover:#7187b4;--ink:#fff4ed}.book-tone-4{--cover:#a3b67c;--ink:#384629}.book-tone-5{--cover:#d3a1b5;--ink:#54283a}
+.book-upper{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:5px;height:47%;padding:11px 12px 9px 16px;background:var(--cover);color:var(--ink);position:relative;overflow:hidden}.book-upper::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:repeating-linear-gradient(90deg,transparent 0,transparent 2px,#fff 3px,transparent 4px)}.book-upper small{font:8px/1.3 "JetBrains Mono",monospace;letter-spacing:.02em;position:relative;z-index:1}.book-cover-art{position:relative;z-index:1;font:400 clamp(25px,6vw,43px)/1 "Fraunces",Georgia,serif;align-self:center}.book-lower{display:flex;flex:1;flex-direction:column;justify-content:space-between;gap:7px;padding:12px 10px 10px 16px}.book-lower strong{font:600 clamp(13px,2vw,17px)/1.25 "Instrument Sans",sans-serif;letter-spacing:-.025em;overflow-wrap:anywhere}.book-lower small{font:8px/1.4 "JetBrains Mono",monospace;display:flex;justify-content:space-between;white-space:nowrap;color:#775667}.book-lower small span{font:13px/1 "Instrument Sans",sans-serif}.library-shelf-edge{height:5px;border-radius:2px;background:#c8b7a7;box-shadow:0 4px 6px #50372b14;margin:0 0 9px}
+.library-current{margin-top:38px}.library-current-grid{display:flex;gap:14px}.current-book{flex:0 1 150px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:180px;padding:15px;border-radius:5px 7px 7px 5px;box-shadow:4px 4px 0 #d3c8bd,0 5px 12px #33252b1c}.current-pink{background:#d7a6b8;color:#52283c}.current-yellow{background:#e3c56c;color:#554422}.current-book>span,.current-book small{font:10px/1.4 "JetBrains Mono",monospace}.current-book strong{font:500 25px/1.1 "Fraunces",Georgia,serif;letter-spacing:-.03em}.library-learning{margin:22px 0 0;background:#ece4d7;padding:10px;max-width:430px}.library-learning img{width:100%;display:block;max-height:260px;object-fit:cover}.library-learning figcaption{font:12px/1.55 "Instrument Sans",sans-serif;color:#62505b;padding:8px 0 0}
+@media(max-width:719px){.things-edition,.writing-edition{padding-inline:18px}.library-books{display:flex;gap:11px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:7px 5px 10px}.library-books::-webkit-scrollbar{display:none}.library-book{flex:0 0 43%;scroll-snap-align:start;aspect-ratio:.74;min-height:185px}.book-lower{padding:9px 8px 9px 14px}.book-lower strong{font-size:13px}.book-upper{padding:9px 8px 7px 14px}.book-upper small,.book-lower small{font-size:8px}.library-shelf-heading{margin-bottom:9px}.things-patchwork .things-tile{padding:15px 12px;min-height:185px}.things-patchwork .ngl-tile,.things-patchwork .yap-tile{min-height:145px}.tile-art{right:10px}.tile-art svg{width:58px;height:58px}}
+/* Notebook reader, with a fixed title bar and independently scrolling ruled paper. */
+.notebook-reader{padding:0;border:1px solid #cfc6b7;border-radius:17px;background:#f3f1e5;color:#302b28;width:min(800px,calc(100% - 38px));max-height:88dvh;overflow:hidden;box-shadow:0 25px 90px #1c0c1860;margin:auto}
+.notebook-reader[open]{display:flex;flex-direction:column}.notebook-reader::backdrop{background:#1b0e1ab8;backdrop-filter:blur(5px)}.notebook-reader .notebook-header{display:flex;justify-content:space-between;align-items:start;gap:15px;padding:18px 22px 15px;border-bottom:1px solid #c9c4b8;margin:0;max-width:none}.notebook-header>div{min-width:0}.notebook-reader .notebook-header h2{font:400 clamp(23px,4vw,31px)/1.13 "Instrument Serif",Georgia,serif;color:#352a26;margin:0 0 7px}.notebook-reader .notebook-header p{font:9px/1.5 "JetBrains Mono",monospace;color:#7b6b63;margin:0}.notebook-header button{flex:0 0 44px;height:44px;border:1px solid #bfb5a6;border-radius:50%;background:transparent;color:#5b3d4c;font:24px/1 "Instrument Sans",sans-serif;cursor:pointer}
+.notebook-paper{position:relative;overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;padding:19px 26px 28px 64px;background-image:linear-gradient(90deg,transparent 0,transparent 43px,#cb8e8e84 43px,#cb8e8e84 44px,transparent 44px),repeating-linear-gradient(180deg,transparent 0px,transparent 31px,#b4c4ca69 31px,#b4c4ca69 32px);background-attachment:local;font:15px/32px "Instrument Sans",Arial,sans-serif}
+.notebook-reader .notebook-paper p{font:15px/32px "Instrument Sans",Arial,sans-serif;color:#302b28;margin:0 0 32px;white-space:pre-wrap;overflow-wrap:anywhere}.notebook-paper ::selection{background:#e7c085;color:#33252b}.notebook-sources h3{font-size:15px;color:#70283f}.notebook-paper a{color:#70283f;text-decoration:underline;text-underline-offset:3px}.notebook-progress{height:3px;background:#d8d0c3}.notebook-progress span{display:block;height:100%;background:#8a455d}.notebook-footer{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:10px 16px;background:#f3f1e5;border-top:1px solid #d3cbbb}.notebook-footer button{min-height:44px;border:0;background:none;color:#70283f;font:600 13px "Instrument Sans",sans-serif;cursor:pointer}.notebook-footer button:disabled{opacity:.35;cursor:default}.notebook-footer>span{font:10px "JetBrains Mono",monospace;color:#7b6b63}
+@media(max-width:719px){.notebook-reader{width:100%;max-width:none;max-height:94dvh;border-radius:18px 18px 0 0;margin:auto 0 0}.notebook-reader .notebook-header{padding:16px 15px 12px}.notebook-paper{padding:14px 16px 25px 33px;background-image:linear-gradient(90deg,transparent 0,transparent 20px,#cb8e8e84 20px,#cb8e8e84 21px,transparent 21px),repeating-linear-gradient(180deg,transparent 0px,transparent 27px,#b4c4ca69 27px,#b4c4ca69 28px);font-size:15px;line-height:28px}.notebook-reader .notebook-paper p{font-size:15px;line-height:28px;margin-bottom:28px}.notebook-footer{padding:8px 15px max(8px,env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:no-preference){.notebook-reader[open]{animation:notebook-open .28s ease-out both}@keyframes notebook-open{from{opacity:.3;transform:translateY(16px)}to{opacity:1;transform:none}}}
+.things-tile::before{clip-path:polygon(0 0,100% 0,99% 10%,97.8% 20%,97% 31%,97.8% 42%,99% 53%,98.6% 65%,97.8% 76%,98.4% 87%,100% 100%,87% 99%,75% 97.8%,62% 97%,49% 97.2%,36% 98%,23% 99%,11% 99.7%,0 100%,1% 89%,1.8% 78%,1.4% 67%,.4% 55%,.8% 43%,2.2% 31%,2.5% 21%,1.4% 10%)}
+.things-tile small svg{vertical-align:middle;margin-left:2px}
+.book-cover-art svg{width:clamp(25px,6vw,43px);height:clamp(25px,6vw,43px)}
+.book-lower small svg{width:11px;height:11px;flex:0 0 11px}
+
+/* OffScript articles use compact research citations and an expandable source tray. */
+.notebook-reader.offscript-reader{background:#f9f7f1}.offscript-reader .notebook-paper{background:none;padding:21px 25px 30px;color:#342a2d;font:15px/1.75 "Instrument Sans",Arial,sans-serif}.notebook-reader.offscript-reader .notebook-paper p{font:15px/1.75 "Instrument Sans",Arial,sans-serif;color:#342a2d;margin:0 0 18px;white-space:normal}
+.offscript-citation{display:inline-flex;align-items:center;gap:4px;vertical-align:baseline;max-width:calc(100% - 5px);margin-left:5px;padding:1px 6px;border-radius:999px;background:#e0eaf2;color:#2e5f84!important;text-decoration:none!important;font:10px/1.5 "Instrument Sans",sans-serif;white-space:nowrap}
+.offscript-citation>span{font:9px/1.45 "JetBrains Mono",monospace;color:#4a7089}.offscript-citation:hover{background:#c9dce9;text-decoration:underline!important}
+.offscript-research{margin-top:24px;padding-top:16px;border-top:1px solid #ded5c9}.offscript-source-tray{background:#f1eee7;border-radius:12px;padding:0 10px}.offscript-source-tray summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;min-height:48px;padding:5px 2px;color:#53434c;font:600 13px/1.4 "Instrument Sans",sans-serif}.offscript-source-tray summary::-webkit-details-marker{display:none}.offscript-source-tray summary>svg{margin-left:auto;transition:transform .2s}.offscript-source-tray[open] summary>svg{transform:rotate(180deg)}
+.source-bubbles{display:flex;align-items:center;padding-left:4px}.source-bubbles i{width:21px;height:21px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 10px "Instrument Sans",sans-serif;font-style:normal;margin-left:-4px;border:1px solid #f1eee7}
+.offscript-source-tray ol{list-style:none;margin:0;padding:0 0 8px}.offscript-source-tray li{border-top:1px solid #dcd2c6}.offscript-source-tray li a{display:grid;grid-template-columns:20px minmax(0,1fr) 13px;gap:8px;align-items:start;text-decoration:none!important;color:#4b3943;padding:11px 0}.source-number{font:10px/1.5 "JetBrains Mono",monospace;color:#795565;padding-top:2px}.offscript-source-tray li a>span:nth-child(2){display:grid;gap:3px}.offscript-source-tray li strong{font:600 13px/1.35 "Instrument Sans",sans-serif;color:#542b3d}.offscript-source-tray li a>span:nth-child(2)>span{font:12px/1.45 "Instrument Sans",sans-serif}.offscript-source-tray li small{font:10px/1.5 "Instrument Sans",sans-serif;color:#826d75;overflow-wrap:anywhere}.offscript-source-tray li a svg{color:#795565;margin-top:2px}
+.offscript-keep-going{margin-top:21px}.offscript-keep-going h3{font:10px/1.4 "JetBrains Mono",monospace;letter-spacing:.09em;color:#795565;margin:0 0 9px}.offscript-keep-going>div{display:flex;flex-wrap:wrap;gap:7px}.offscript-keep-going button{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;min-height:40px;border-radius:999px;border:1px solid #d2c4c6;background:#fffaf3;color:#592c42;max-width:100%;text-align:left;font:13px/1.4 "Instrument Sans",sans-serif;cursor:pointer}.offscript-keep-going button:hover{background:#f1e2e6}.offscript-keep-going button svg{flex:0 0 13px}
+@media(max-width:719px){.offscript-reader .notebook-paper{padding:17px 18px 25px}.offscript-keep-going button{min-height:44px}.notebook-reader.offscript-reader .notebook-paper p{font-size:14px;line-height:1.75}}
+
+/* A fourth personal volume and a course that belongs on the same shelf. */
+.book-tone-6{--cover:#b5a4ca;--ink:#3c2b4e}
+@media(min-width:720px){
+ .library-books.personal-shelf{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+ .personal-shelf .library-book{aspect-ratio:.65}
+}
+.offscript-shelf .library-book{aspect-ratio:.68}
+.current-course{background:#8db9b6;color:#213c3b}
+.current-book{box-sizing:border-box;min-width:0;box-shadow:inset 6px 0 0 #33252b14,4px 4px 0 #d3c8bd,0 5px 12px #33252b1c}
+.current-course strong{font-size:clamp(17px,2.5vw,23px);overflow-wrap:normal}
+@media(max-width:719px){
+ .library-current-grid{overflow-x:auto;scroll-snap-type:x mandatory;padding:5px 5px 12px;scrollbar-width:thin;gap:12px}
+ .library-current-grid .current-book{flex:0 0 138px;scroll-snap-align:start;min-height:180px}
+ .offscript-shelf .library-book{aspect-ratio:.65;min-height:230px}
+}
+.notebook-reader .personal-reading-heading{font:600 20px/1.5 "Instrument Sans",sans-serif;color:#70283f;margin:0 0 32px}
+.story-moodboard{max-width:100%;margin:0 0 32px}
+.story-moodboard img{display:block;max-width:100%;height:auto;border-radius:4px}
+.story-moodboard img[hidden]{display:none}
+.story-moodboard figcaption{font:12px/1.5 "Instrument Sans",sans-serif;margin-top:8px}
+
+/* Independent ventures: an editorial index, two branded case files, no generic card grid. */
+.ventures-edition{background:#f5f1e8;color:#33252b}
+.ventures-edition>header{border-color:#bb9ea7}
+.ventures-edition>header a,.ventures-edition>header span{color:#70283f}
+.ventures-edition .side-inner{max-width:960px;margin-top:40px}
+.ventures-edition .side-inner>h1{font:400 clamp(2.8rem,7vw,5rem)/1 "Redaction 35","Fraunces",Georgia,serif;letter-spacing:-.045em;color:#431c30;margin:0 0 20px}
+.venture-intro{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:27px}
+.ventures-edition .venture-intro p{max-width:470px;color:#65525b;font:400 16px/1.65 "Instrument Sans",sans-serif;margin:0}
+.venture-intro>span,.venture-kicker,.venture-art-tab,.venture-note-number{font:10px/1.5 "JetBrains Mono",monospace;letter-spacing:.045em;color:#795968}
+.venture-intro>span{text-align:right;flex-shrink:0}
+.venture-index{display:flex;border-top:1px solid #bca5ab;border-bottom:1px solid #bca5ab;margin-bottom:37px}
+.ventures-edition .venture-index a{flex:1;display:flex;align-items:center;gap:10px;min-height:46px;padding:9px 12px;color:#542b3d;font:600 14px/1.3 "Instrument Sans",sans-serif;text-decoration:none}
+.venture-index a:first-child{border-right:1px solid #bca5ab;padding-left:0}
+.venture-index a span:first-child{font:10px "JetBrains Mono",monospace;color:#8c6072}
+.venture-index a span:last-child{margin-left:auto}
+.venture-feature{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(24px,5vw,55px);align-items:start;margin-bottom:48px;padding-bottom:44px;border-bottom:1px solid #bca5ab;scroll-margin-top:25px}
+.venture-art{position:relative;overflow:hidden;isolation:isolate;background:#ecce3b;aspect-ratio:1.35;box-shadow:8px 8px 0 #d9cfc0;border-radius:2px}
+.venture-1 .venture-art{background:#1d5b54}
+.venture-art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.venture-art:hover img{transform:scale(1.035)}
+.venture-art-tab{position:absolute;right:0;bottom:0;padding:8px 10px;background:#f5f1e8;color:#542b3d}
+.venture-kicker{display:flex;justify-content:space-between;text-transform:uppercase;border-bottom:1px solid #c9b9b9;padding-bottom:10px}
+.ventures-edition .venture-info h2{font:500 clamp(2rem,4vw,3.05rem)/1.05 "Instrument Sans",sans-serif;letter-spacing:-.06em;color:#431c30;margin:16px 0 12px}
+.venture-info h2>span{color:#a24f70}
+.ventures-edition .venture-question{font:400 23px/1.25 "Instrument Serif",Georgia,serif;color:#70283f;margin:0 0 22px}
+.venture-notes details{border-top:1px solid #ccb9bd}
+.venture-notes details:last-child{border-bottom:1px solid #ccb9bd}
+.venture-notes summary{display:grid;grid-template-columns:24px 1fr 24px;align-items:center;gap:8px;cursor:pointer;min-height:48px;list-style:none;color:#431c30;font:600 14px/1.4 "Instrument Sans",sans-serif}
+.venture-notes summary::-webkit-details-marker{display:none}
+.venture-toggle{font:400 20px/1 "Instrument Sans",sans-serif;text-align:center;color:#70283f;transition:transform .2s}
+.venture-notes details[open] .venture-toggle{transform:rotate(45deg)}
+.ventures-edition .venture-notes p{color:#65525b;font:400 14px/1.65 "Instrument Sans",sans-serif;margin:0 18px 16px 32px}
+.ventures-edition .venture-link{display:inline-flex;align-items:center;gap:22px;justify-content:space-between;margin-top:22px;padding:12px 17px;border-radius:999px;background:#70283f;color:#fff7ef;min-height:44px;text-decoration:none;font:600 13px/1.3 "Instrument Sans",sans-serif}
+.venture-link svg{width:15px;height:15px}
+.ventures-edition a:focus-visible,.venture-notes summary:focus-visible{outline:2px solid #70283f;outline-offset:4px}
+@media(min-width:720px){.venture-1 .venture-art{grid-column:2;grid-row:1}.venture-1 .venture-info{grid-column:1;grid-row:1}}
+@media(max-width:719px){.ventures-edition{padding-inline:20px}.ventures-edition .side-inner{margin-top:30px}.venture-intro{align-items:start;gap:12px}.ventures-edition .venture-intro p{font-size:14px}.venture-intro>span{font-size:9px;max-width:83px}.venture-index{margin-bottom:25px}.venture-feature{display:flex;flex-direction:column;gap:21px;margin-bottom:31px;padding-bottom:29px}.venture-art,.venture-info{width:100%}.venture-art{aspect-ratio:1.5;box-shadow:5px 5px 0 #d9cfc0}.venture-kicker{padding-bottom:8px}.ventures-edition .venture-info h2{margin:12px 0 8px;font-size:32px}.ventures-edition .venture-question{font-size:22px;margin-bottom:16px}.venture-notes summary{min-height:46px}.ventures-edition .venture-link{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){.venture-art img,.venture-toggle{transition:none}}
+
+/* About: photo contact sheet, a short editorial intro, visual culture shelf. */
+.ventures-edition .venture-intro{margin-bottom:38px}
+.about-edition{background:#f5f1e8;color:#33252b}
+.about-edition>header{border-color:#bb9ea7}
+.about-edition>header a,.about-edition>header span{color:#70283f}
+.about-edition .side-inner{max-width:960px;margin-top:38px}
+.about-edition .side-inner>h1{font:400 clamp(2.8rem,7vw,5rem)/1 "Redaction 35","Fraunces",Georgia,serif;letter-spacing:-.045em;color:#431c30;margin:0 0 23px}
+.about-film-header,.about-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.about-film-header>span,.about-intro-aside>span,.about-section-head span,.about-contact-line>span{font:10px/1.4 "JetBrains Mono",monospace;color:#795968;letter-spacing:.06em}
+.about-film-header>div{display:flex;gap:5px}
+.about-film-header button{border:1px solid #c8b2b8;border-radius:50%;background:transparent;color:#70283f;min-height:40px;min-width:40px;font-size:18px;cursor:pointer}
+.about-film{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#ab7b8f transparent;padding:11px 2px 15px;border-top:1px solid #bda8ad;border-bottom:1px solid #bda8ad}
+.about-film figure{flex:0 0 18%;min-width:150px;margin:0;scroll-snap-align:start;background:#fdfaf3;border:1px solid #ddcfc3;padding:6px;box-sizing:border-box}
+.about-film figure:nth-child(2n){background:#eadcd3}
+.about-film img{display:block;width:100%;height:clamp(150px,21vw,210px);object-fit:cover}
+.about-film figure:nth-child(1) img{object-position:center 30%}
+.about-film figure:nth-child(2) img{object-position:center 75%}
+.about-film figure:nth-child(4) img{object-position:center 72%}
+.about-film figcaption{padding:8px 1px 2px;font:9px/1.4 "JetBrains Mono",monospace;color:#795968}
+.about-intro-block{display:grid;grid-template-columns:1fr 1.4fr;gap:35px;padding:48px 0 39px;border-bottom:1px solid #bda8ad}
+.about-edition .side-inner .about-intro-aside h2,.about-edition .about-section-head h2{font:400 clamp(2rem,4vw,3rem)/1.05 "Redaction 35","Fraunces",Georgia,serif;letter-spacing:-.04em;color:#431c30;margin:12px 0 0}
+.about-intro-aside h2 span,.about-section-head h2 span{color:#a24f70}
+.about-edition .about-intro-copy p,.about-edition .about-interest-foot{font:400 16px/1.7 "Instrument Sans",sans-serif;color:#65525b;margin:0 0 13px}
+.about-intro-copy p:last-child{margin-bottom:0}
+.about-interests{padding:35px 0 30px;border-bottom:1px solid #bda8ad}
+.about-section-head{align-items:end;margin-bottom:18px}
+.about-interest-reel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.about-interest-reel figure{margin:0;min-width:0}
+.interest-cover{aspect-ratio: .83;position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate;border-radius:2px}
+.interest-cover>span{font:64px/1 "Instrument Serif",serif;color:#431c30;position:absolute}
+.interest-cover img{position:relative;display:block;width:100%;height:100%;object-fit:cover}
+.interest-cover img[hidden]{display:none}
+.about-interest-reel figcaption{display:flex;gap:8px;align-items:start;padding:9px 0 0;border-top:1px solid #cdb9bf;margin-top:8px}
+.about-interest-reel figcaption>span{font:10px/1.5 "JetBrains Mono",monospace;color:#795968}
+.about-interest-reel figcaption strong{display:block;font:600 15px/1.35 "Instrument Sans",sans-serif;color:#431c30}
+.about-edition .about-interest-reel figcaption a{font:11px/1.4 "Instrument Sans",sans-serif;color:#795968;text-decoration:none}
+.about-edition .about-interest-foot{margin:25px 0 0;max-width:680px}
+.about-contact-line{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:24px}
+.about-edition .about-contact-line a{display:inline-flex;align-items:center;gap:4px;color:#70283f;text-decoration:none;font:600 13px "Instrument Sans",sans-serif}
+@media(max-width:719px){
+ .about-edition{padding-inline:18px}.about-edition .side-inner{margin-top:30px}
+ .about-film{margin-right:-18px;padding-right:18px;gap:9px}
+ .about-film figure{flex:0 0 54%;min-width:0}.about-film img{height:230px}
+ .about-intro-block{display:block;padding:30px 0 26px}.about-intro-aside{margin-bottom:17px}
+ .about-edition .about-intro-copy p,.about-edition .about-interest-foot{font-size:15px;line-height:1.65}
+ .about-interests{padding:28px 0 25px}.about-section-head>span{max-width:80px;text-align:right;font-size:9px}
+ .about-interest-reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-18px;padding:0 18px 10px 0;gap:11px}
+ .about-interest-reel figure{flex:0 0 44%;scroll-snap-align:start}
+ .about-edition .about-interest-foot{margin-top:18px}
+ .about-contact-line{gap:15px}.about-contact-line>span{width:100%}
+}
+
+/* Inline photographs: personal annotations, not a banner gallery. */
+.about-inline-edition .about-bio{max-width:740px;margin:0 auto 55px;padding:12px 0 30px;border-bottom:1px solid #c8b5ba}
+.about-bio-label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;font:10px/1.5 "JetBrains Mono",monospace;color:#876176}
+.about-bio-label>span:last-child{text-align:right;font-size:9px}
+.about-edition .about-bio h2{font:400 clamp(32px,5vw,47px)/1.12 "Redaction 35","Fraunces",Georgia,serif;color:#431c30;letter-spacing:-.04em;margin:0 0 21px}
+.about-edition .about-bio p{font:400 clamp(17px,2vw,21px)/1.65 "Instrument Sans",sans-serif;color:#65525b;margin:0 0 20px;letter-spacing:-.018em}
+.about-word{font:inherit;color:#70283f;font-weight:600;display:inline;padding:0;border:0;border-bottom:1px dotted #965875;background:none;cursor:pointer;line-height:inherit;text-align:inherit;transition:color .15s;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.about-word>span{font:500 10px/1 "JetBrains Mono",monospace;vertical-align:super;margin-left:2px}
+.about-word:hover,.about-word[aria-expanded=true]{color:#a43e60;border-color:#a43e60}
+.about-word:focus-visible{outline:2px solid #70283f;outline-offset:4px}
+.about-photo-preview{position:fixed;width:min(230px,calc(100vw - 32px));z-index:1000;background:#fffaf3;border:1px solid #cbb8b1;padding:6px;box-shadow:0 14px 40px #43213540;border-radius:7px;animation:photo-pop .18s ease both}
+.about-photo-preview img{display:block;width:100%;height:215px;object-fit:cover;border-radius:3px}
+.about-photo-preview>div{display:flex;justify-content:space-between;align-items:center;padding:5px 5px 0;font:10px/1.5 "JetBrains Mono",monospace;color:#795968}
+.about-photo-preview button{height:30px;width:30px;border:0;background:#ede1d9;color:#70283f;border-radius:50%;font:20px/1 "Instrument Sans",sans-serif;cursor:pointer}
+@keyframes photo-pop{from{opacity:0;transform:translateY(7px) scale(.96)}to{opacity:1;transform:none}}
+.about-objects{border-bottom:1px solid #c8b5ba;padding:0 0 32px}
+.about-objects-heading{text-align:center;margin-bottom:26px}
+.about-objects-heading>span,.about-object-room figcaption>span{font:10px/1.5 "JetBrains Mono",monospace;color:#876176}
+.about-edition .about-objects-heading h2{font:400 clamp(28px,5vw,44px)/1.1 "Redaction 35","Fraunces",Georgia,serif;letter-spacing:-.035em;color:#431c30;margin:8px 0 10px}
+.about-objects-heading h2 span{color:#a24f70}
+.about-edition .about-objects-heading p{font-size:14px;color:#795968;margin:0}
+.about-object-room{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,4vw,42px);align-items:end}
+.about-object-room figure{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:13px}
+.about-object-room figcaption{display:flex;flex-direction:column;gap:4px;align-self:flex-start}
+.about-object-room figcaption strong{font:400 22px/1.15 "Instrument Serif",Georgia,serif;color:#70283f}
+.music-sleeve{border:0;background:none;position:relative;width:100%;height:215px;cursor:pointer;padding:0}
+.music-cover{height:190px;width:190px;position:absolute;left:0;top:12px;display:block;transform:rotate(-5deg);box-shadow:2px 8px 14px #35232b3a;border:2px solid #fff8ef;background:#a43245;overflow:hidden;transition:transform .35s}
+.music-cover img{width:100%;height:100%;object-fit:cover}
+.music-disc{position:absolute;right:0;top:20px;width:175px;height:175px;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle at center,#211820 0,#211820 3px,#342630 4px,#211820 6px);box-shadow:3px 7px 12px #35232b30;transition:transform .5s}
+.music-disc i{width:58px;height:58px;border:1px solid #6d2037;border-radius:50%;background:radial-gradient(circle,#f0d9d3 0 3px,#a33a56 4px 100%)}
+.record-out .music-cover{transform:translateX(-12px) rotate(-9deg)}.record-out .music-disc{transform:translateX(8px) rotate(28deg)}
+.cinema-body{width:100%;height:215px;background:#50253a;border:5px solid #6d354d;border-radius:17px 17px 9px 9px;padding:8px;box-sizing:border-box;box-shadow:4px 6px 0 #c1a4a8;display:flex;flex-direction:column;gap:5px}
+.cinema-screen{height:165px;position:relative;border-radius:8px;overflow:hidden;background:#e0c2ad;isolation:isolate}
+.cinema-screen img{width:100%;height:100%;object-fit:cover;object-position:center 32%}
+.cinema-screen>span{position:absolute;bottom:8px;left:8px;background:#27151dde;padding:5px 8px;border-radius:3px;color:#fff3e9;font:11px/1 "Instrument Sans",sans-serif}
+.cinema-controls{display:flex;align-items:center;justify-content:space-between;color:#f0cdd9;font:10px "JetBrains Mono",monospace}
+.cinema-controls button{width:32px;height:29px;border:1px solid #a16a7e;border-radius:5px;background:#3a1c2c;color:#f8e9e5;font-size:22px;line-height:1;cursor:pointer}
+.manhwa-shelf{width:100%;height:215px;display:flex;justify-content:center;align-items:end;gap:6px;position:relative;padding:0 8px 10px;box-sizing:border-box}
+.manhwa-shelf::after{content:"";position:absolute;bottom:0;left:0;right:0;height:10px;background:linear-gradient(#b87450,#85543c);box-shadow:0 5px 7px #4e292a22;border-radius:1px}
+.manhwa-volume{width:135px;height:195px;position:relative;display:block;background:#b2a4c5;box-shadow:4px 3px #e4d9cd;overflow:hidden;transform:rotate(-3deg);transition:transform .25s}
+.manhwa-volume:hover{transform:translateY(-6px) rotate(-3deg)}
+.manhwa-volume img{width:100%;height:100%;object-fit:cover}
+.manhwa-volume>span{position:absolute;left:0;top:0;bottom:0;width:7px;background:#2e1c2b42}
+.manhwa-spines{display:flex;gap:3px;align-items:end}
+.manhwa-spines i{width:19px;height:150px;background:#7b4c6b;border-top:7px solid #e6dcc9;box-shadow:2px 0 #543244;transform:rotate(2deg)}
+.manhwa-spines i:nth-child(2){height:177px;background:#b18d61}.manhwa-spines i:nth-child(3){height:137px;background:#3f6b64}
+.object-bottom{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 13px/1.3 "Instrument Sans",sans-serif;color:#431c30}
+.about-edition .object-bottom a{color:#795968;font:11px/1.5 "Instrument Sans",sans-serif;text-decoration:none;white-space:nowrap}
+.about-edition .about-object-caption{font-size:12px;text-align:center;color:#795968;margin:25px 0 0}
+@media(max-width:719px){
+ .about-inline-edition .about-bio{padding-top:4px;margin-bottom:36px;padding-bottom:18px}
+ .about-bio-label{margin-bottom:14px;gap:8px}.about-bio-label>span:last-child{max-width:135px;text-align:right}
+ .about-edition .about-bio p{font-size:17px;line-height:1.65;margin-bottom:17px}
+ .about-photo-preview{position:fixed;top:auto!important;left:50%!important;bottom:calc(95px + env(safe-area-inset-bottom));transform:translateX(-50%);animation:none}
+ .about-object-room{display:flex;flex-direction:column;align-items:center;gap:35px}
+ .about-object-room figure{width:min(100%,290px)}
+ .about-objects-heading{margin-bottom:22px;text-align:left}.about-object-room figcaption strong{font-size:24px}
+ .about-edition .about-object-caption{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.about-photo-preview{animation:none}.music-cover,.music-disc,.manhwa-volume{transition:none}}
+
+/* Handwritten aside and a real spinning record animation. */
+.about-again{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px}
+.about-handnote{font:400 clamp(17px,2.5vw,25px)/1.15 "Caveat","Instrument Serif",cursive!important;letter-spacing:0;color:#a24f70;transform:rotate(-5deg);display:inline-block}
+.about-again>.about-word{margin-left:-8px}
+.music-disc{animation:ruby-spin 3.8s linear infinite;animation-play-state:paused}
+.record-out .music-disc{animation-play-state:running}
+@keyframes ruby-spin{from{transform:translateX(8px) rotate(0)}to{transform:translateX(8px) rotate(360deg)}}
+.music-disc i::after{content:"RUBY";font:8px/1 "JetBrains Mono",monospace;color:#fff4e8;display:block;margin-top:12px;text-align:center;letter-spacing:2px}
+.cinema-screen img{object-fit:contain;object-position:center;background:#30202b;position:relative;z-index:1}
+.cinema-screen>span{z-index:2}
+.cinema-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;font:500 22px/1.15 "Instrument Serif",serif;color:#70283f}
+.cinema-controls select{width:calc(100% - 76px);min-width:0;background:#3a1c2c;color:#f8e9e5;border:1px solid #a16a7e;border-radius:4px;padding:4px;font:10px/1.1 "Instrument Sans",sans-serif}
+.things-patchwork .malt-tile{--tile:#b0c2e6}
+@media(prefers-reduced-motion:reduce){.music-disc{animation:none}}
+.about-again{display:block}.about-again>.about-word{margin-left:0}.about-handnote{margin-left:12px}
+@media(max-width:719px){.about-handnote{display:block;margin:9px 0 0 22px}}
+
+/* Mobile About opening: one clear focal point, with a quieter reading rhythm. */
+@media(max-width:719px){
+ .about-edition .side-inner{margin-top:24px}
+ .about-edition .side-inner>h1{font-size:clamp(25px,7vw,33px);text-align:center;margin:0 0 14px}
+ .about-inline-edition .about-bio{padding-top:4px;margin-bottom:30px;padding-bottom:21px}
+ .about-bio-label{justify-content:center;margin-bottom:14px}
+ .about-bio-label>span:first-child{display:none}
+ .about-bio-label>span:last-child{font-size:9px;max-width:none;text-align:center;letter-spacing:.025em}
+ .about-edition .about-bio h2.about-again{text-align:center;font-size:clamp(25px,7vw,33px);line-height:1.15;margin:0 0 23px}
+ .about-again>.about-word{font-weight:500}
+ .about-handnote{display:block;width:max-content;max-width:100%;margin:8px auto 0;font-size:20px!important;transform:rotate(-4deg);text-align:center}
+ .about-edition .about-bio p{text-align:center;font-size:15px;line-height:1.6;letter-spacing:0;margin:0 auto 15px;max-width:34em}
+ .about-edition .about-bio p:last-of-type{margin-bottom:0}
+ .about-word>span{font-size:8px}
+ .about-edition .about-bio p .about-word{font-weight:550;border-bottom-color:#a77e8e}
+}
+@media(max-width:719px){
+ .about-edition .side-inner>h1{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .about-inline-edition .about-bio{display:flex;flex-direction:column;padding-top:13px}
+ .about-edition .about-bio h2.about-again{order:-2;margin-bottom:14px;font-size:clamp(28px,8vw,35px)}
+ .about-bio-label{order:-1;margin-bottom:21px}
+}
+.things-patchwork button.things-tile{font:inherit;appearance:none;border:0;background:none;text-align:left;cursor:pointer;width:100%}
+.things-patchwork button.things-tile:active{transform:scale(.98)}
+.things-patchwork button.things-tile:focus-visible{outline:2px solid #70283f;outline-offset:3px}
+
+/* Center-focus poster carousel with desktop drag and mobile swipe. */
+.about-object-room{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.about-object-room .about-drama-gallery{grid-column:1/-1;grid-row:2;width:100%;min-width:0;gap:14px;align-items:stretch}
+.about-object-room .about-music-object,.about-object-room .about-manhwa-object{width:min(100%,290px);justify-self:center}
+.drama-rail{--poster-width:clamp(110px,13vw,175px);width:100%;position:relative;box-sizing:border-box;display:flex;align-items:center;gap:clamp(10px,1.5vw,18px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px calc((100% - var(--poster-width))/2) 12px;cursor:grab;user-select:none;touch-action:pan-x pan-y}
+.drama-rail:active{cursor:grabbing}
+.drama-rail::-webkit-scrollbar{display:none}
+.drama-card{flex:0 0 var(--poster-width);min-width:0;scroll-snap-align:center;display:flex;flex-direction:column;gap:7px;padding:0;border:0;background:none;color:#431c30;cursor:pointer;text-align:center;transform:scale(.79);opacity:.66;transition:transform .24s ease,opacity .24s ease;transform-origin:center}
+.drama-card.is-active{transform:scale(1);opacity:1}
+.drama-poster{position:relative;display:grid;place-items:center;aspect-ratio:2/3;width:100%;border-radius:9px;overflow:hidden;background:#e7d2cf;box-shadow:0 6px 14px #431c3020}
+.drama-poster>strong{position:absolute;inset:0;display:grid;place-items:center;padding:15px;font:600 18px/1.2 "Instrument Sans",sans-serif}
+.drama-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drama-card-caption{display:flex;flex-direction:column;gap:4px;min-height:54px;justify-content:center}
+.drama-card-caption strong{font:600 15px/1.25 "Instrument Sans",sans-serif}
+.drama-card-caption small{font:10px/1.4 "JetBrains Mono",monospace;color:#795968;text-transform:uppercase}
+.drama-card:not(.is-active) .drama-card-caption{visibility:hidden}
+.drama-gallery-controls{display:none;justify-content:center;align-items:center;gap:17px}
+.drama-gallery-controls span{font:10px/1.4 "JetBrains Mono",monospace;color:#795968}
+.drama-gallery-controls button{background:transparent;border:1px solid #bda4ae;color:#70283f;min-height:40px;min-width:40px;border-radius:50%;cursor:pointer}
+.drama-gallery-controls button:disabled{opacity:.35;cursor:default}
+@media(max-width:719px){.about-object-room .about-drama-gallery{width:100%;order:1}.about-object-room .about-manhwa-object{order:2}.drama-rail{--poster-width:clamp(140px,47vw,190px);gap:5px}.drama-card{transform:scale(.81)}.drama-card.is-active{transform:scale(1)}.drama-gallery-controls{display:flex}}
+@media(prefers-reduced-motion:reduce){.drama-card{transition:none}}
+
+/* A tiny, browsable yaoi bookshelf, with readable covers even if a publisher image fails. */
+.about-object-room .yaoi-object{width:min(100%,390px);align-items:stretch}
+.yaoi-shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;width:100%;padding:6px 0 13px;position:relative}
+.yaoi-book{display:flex;min-width:0;flex-direction:column;gap:4px;text-decoration:none;color:#431c30;transition:transform .2s ease}
+.yaoi-book:hover,.yaoi-book:focus-visible{transform:translateY(-5px)}
+.yaoi-cover{position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:3px 5px 5px 3px;box-shadow:3px 3px 0 #ded1c5,4px 5px 9px #431c3020}
+.yaoi-cover:after{content:"";position:absolute;top:0;bottom:0;left:0;width:5px;background:#431c302a;pointer-events:none}
+.yaoi-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yaoi-cover-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:8px;gap:6px;overflow-wrap:anywhere}
+.yaoi-cover-fallback strong{font:600 13px/1.15 "Instrument Sans",sans-serif}
+.yaoi-cover-fallback small{font:10px/1.15 "Instrument Sans",sans-serif}
+.yaoi-book>strong{font:600 11px/1.25 "Instrument Sans",sans-serif;overflow-wrap:anywhere}
+.yaoi-book>small{font:9px/1.3 "JetBrains Mono",monospace;color:#795968}
+.yaoi-note{font-size:11px;border-top:3px solid #b87450;padding-top:9px;gap:5px}
+.yaoi-note>span:last-child{font-weight:400;white-space:nowrap;color:#795968}
+@media(max-width:420px){.yaoi-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 14px}.yaoi-cover{width:100%;max-width:120px;align-self:center}.yaoi-book{text-align:center}.yaoi-book>strong{font-size:13px}.yaoi-book>small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.yaoi-book{transition:none}}

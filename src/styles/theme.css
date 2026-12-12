@@ -1,0 +1,145 @@
+/* Shared mode control. Preserve illustrations and brand colours in both palettes. */
+.theme-toggle{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;background:transparent;color:#70283f;cursor:pointer;padding:0;line-height:1;transition:background .2s,color .2s}
+.theme-toggle:hover{background:#70283f14}
+.theme-toggle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.ascii-header .ascii-hello{margin-left:auto}
+.ascii-header .theme-toggle{color:#e9b2c7}
+:is(.side-page>header,.calendar-top,.speaker-top)>span{margin-left:auto;text-align:right}
+@media(max-width:719px){:is(.side-page>header,.calendar-top,.speaker-top){gap:8px}.theme-toggle{flex-basis:38px;width:38px;height:38px}:is(.side-page>header,.calendar-top,.speaker-top)>span{font-size:8px!important;line-height:1.35;max-width:calc(100% - 115px)}}
+
+/* Light edition: cream paper, wine ink, pale calendar sheet. */
+html[data-mode=light] .ascii-stage,html[data-mode=light] .ascii-art{background:#f3efe5}
+html[data-mode=light] .ascii-portrait{filter:none}
+html[data-mode=light] .ascii-shade{background:linear-gradient(180deg,#f3efe5b0 0%,transparent 12%,transparent 38%,#f3efe555 47%,#f3efe5ee 65%,#f3efe5 79%),linear-gradient(90deg,#f3efe533,transparent 18%,transparent 82%,#f3efe533)}
+@media(min-width:650px){html[data-mode=light] .ascii-shade{background:linear-gradient(90deg,#f3efe5 0%,#f3efe5 25%,#f3efe5d9 36%,#f3efe518 55%,transparent 70%,#f3efe525 100%),linear-gradient(180deg,#f3efe544,transparent 17%,transparent 78%,#f3efe5 100%)}}
+html[data-mode=light] .ascii-home .ascii-stage{color:#38202b}
+html[data-mode=light] .ascii-stage :is(.ascii-name,.ascii-wordmark,.ascii-wordmark span,.ascii-period,.ascii-hello,.ascii-kicker,.theme-toggle,.ascii-cv svg){color:#70283f}
+html[data-mode=light] .ascii-stage :is(.ascii-greeting,.ascii-copy p,.ascii-social,.ascii-footer button){color:#59464f}
+html[data-mode=light] .ascii-stage .ascii-cv{color:#70283f!important}
+html[data-mode=light] .ascii-footer{border-color:#c5aab3}
+html[data-mode=light] .ascii-live,html[data-mode=light] .ascii-motion-indicator{background:#a65372}
+html[data-mode=light] .tear-calendar{background:#f5f1e8;color:#431c30}
+html[data-mode=light] .tear-calendar .calendar-top{border-color:#bca5ab}
+html[data-mode=light] .tear-calendar :is(.calendar-top a,.calendar-top span,.calendar-kicker,.calendar-intro h1,.calendar-fallback a){color:#70283f}
+html[data-mode=light] .tear-calendar :is(.calendar-intro p,.calendar-fallback){color:#65525b}
+html[data-mode=light] .tear-binding{background:#e7d9d6;border-color:#bca5ab;box-shadow:0 10px 0 #d2c2c3,0 18px 25px #431c3018}
+html[data-mode=light] .tear-calendar .booking-calendar{background:#fffcf7;border-color:#bca5ab}
+html[data-mode=light] .tear-calendar .calendar-toolbar h2{color:#431c30}
+html[data-mode=light] .tear-calendar :is(.calendar-toolbar h2 span,.tear-sheet-no,.tear-month-index button,.calendar-weekdays span,.calendar-legend){color:#795968}
+html[data-mode=light] .tear-calendar .tear-month-index button[aria-pressed=true]{color:#70283f}
+html[data-mode=light] .tear-calendar .calendar-dates button{color:#431c30}
+html[data-mode=light] .tear-calendar .calendar-dates button:disabled{color:#a7989e}
+html[data-mode=light] .tear-calendar .calendar-dates button.calendar-today{color:#fff}
+html[data-mode=light] .tear-calendar .calendar-dates button.tear-selected:not(.calendar-today){color:#70283f}
+html[data-mode=light] .tear-calendar .calendar-dates button:not(:disabled):hover{background:#ead3dc;color:#431c30}
+html[data-mode=light] .tear-calendar .calendar-dates button.calendar-today:hover{color:#fff}
+html[data-mode=light] .tear-calendar :is(.calendar-legend,.tear-month-index){border-color:#d5c3c7}
+html[data-mode=light] .tear-dialog{background:#fffaf3;color:#431c30;border-color:#bca5ab}
+html[data-mode=light] .tear-dialog header{border-color:#cfb8c1}
+html[data-mode=light] .tear-dialog :is(header h2,.tear-note-date){color:#70283f}
+html[data-mode=light] .tear-dialog :is(header p,.tear-note-wrap>small){color:#65525b}
+html[data-mode=light] .tear-dialog header button{background:#ead8de;color:#70283f}
+
+/* Dark edition: wine-black paper, cream typography, accessible rose accents. */
+html[data-mode=dark]{--paper-dark:#19141b;--panel-dark:#25202a;--deep-dark:#100d13;--text-dark:#f5e9ed;--muted-dark:#cdbdc6;--accent-dark:#e9abc5;--line-dark:#644858;background:var(--paper-dark)}
+html[data-mode=dark] body{background:var(--paper-dark);color:var(--text-dark)}
+html[data-mode=dark] :is(.side-page,.speaker-edition){background:var(--paper-dark);color:var(--text-dark)}
+html[data-mode=dark] :is(.side-page>header,.speaker-top){border-color:var(--line-dark)}
+html[data-mode=dark] :is(.side-page>header a,.side-page>header span,.speaker-top>a,.speaker-top>span,.theme-toggle){color:var(--accent-dark)}
+html[data-mode=dark] .theme-toggle:hover{background:#e9abc51b}
+html[data-mode=dark] :is(.side-page .side-inner>h1,.side-page .side-inner h2,.side-page .side-inner h3,.speaker-proposition h1,.speaker-section-head-new h2,.speaker-case-content h3,.speaker-topic-entry h3){color:var(--text-dark)}
+html[data-mode=dark] :is(.side-page .things-intro,.side-page .library-intro,.side-page .venture-intro p,.side-page .venture-notes p,.about-edition .about-bio p,.about-edition .about-objects-heading p,.about-edition .about-object-caption,.speaker-proposition p,.speaker-case-content p,.speaker-topic-entry p){color:var(--muted-dark)}
+html[data-mode=dark] :is(.venture-question,.venture-toggle,.venture-note-number,.venture-kicker,.venture-intro>span,.about-bio-label,.about-objects-heading>span,.about-object-room figcaption>span,.about-contact-line>span,.speaker-kicker,.speaker-section-head-new>span,.speaker-pile-free .speaker-pile-head,.speaker-pile-free .pile-hint,.speaker-topics-note,.speaker-topic-no,.speaker-footer-new,.library-shelf-heading span){color:var(--accent-dark)!important}
+html[data-mode=dark] :is(.venture-feature,.venture-kicker,.venture-notes details,.about-bio,.about-objects,.about-contact-line,.speaker-proof,.speaker-topics-new,.speaker-hero-new,.speaker-topic-entry,.speaker-topics-scroll,.speaker-case details){border-color:var(--line-dark)!important}
+html[data-mode=dark] :is(.venture-notes summary,.speaker-case details summary,.about-object-room figcaption strong,.object-bottom,.drama-card,.yaoi-book){color:var(--text-dark)}
+html[data-mode=dark] :is(.about-edition .about-word,.about-edition .about-handnote,.about-edition .object-bottom a,.about-contact-line a,.drama-card-caption small,.drama-gallery-controls span,.yaoi-book>small,.yaoi-note>span:last-child,.speaker-proposition h1 em,.speaker-text-link,.speaker-resource-links a,.speaker-footer-new a){color:var(--accent-dark)!important}
+html[data-mode=dark] :is(.drama-gallery-controls button,.speaker-pile-free .speaker-pile-head button){color:var(--accent-dark);border-color:var(--line-dark)}
+html[data-mode=dark] .about-photo-preview{background:var(--panel-dark);border-color:var(--line-dark)}
+html[data-mode=dark] .about-photo-preview>div{color:var(--text-dark)}
+html[data-mode=dark] .about-photo-preview button{background:#49303e;color:var(--text-dark)}
+html[data-mode=dark] .venture-art{box-shadow:8px 8px 0 #382b36}
+html[data-mode=dark] .venture-art-tab{background:var(--panel-dark);color:var(--text-dark)}
+html[data-mode=dark] .speaker-case figure{background:var(--panel-dark);border-color:var(--line-dark)}
+html[data-mode=dark] .speaker-case figcaption{color:var(--muted-dark)}
+html[data-mode=dark] .speaker-pile-free .speaker-badge-4{background:#513449;color:#f8e9ef;border-color:#927185}
+/* Keep the printed book covers, sticky notes, patchwork tiles and logos in original colour. */
+html[data-mode=dark] .library-book{background:var(--panel-dark);color:var(--text-dark);box-shadow:3px 3px 0 #42323e,4px 6px 12px #0004}
+html[data-mode=dark] .library-book .book-lower{color:var(--text-dark)}
+html[data-mode=dark] .library-book .book-lower small{color:var(--muted-dark)}
+html[data-mode=dark] .library-shelf-edge{background:#624735}
+html[data-mode=dark] :is(.notebook-reader,.notebook-reader.offscript-reader,.experience-dialog){background:var(--panel-dark);color:var(--text-dark);border-color:var(--line-dark)}
+html[data-mode=dark] :is(.notebook-reader .notebook-header,.notebook-reader .notebook-footer){background:var(--panel-dark);border-color:var(--line-dark)}
+html[data-mode=dark] :is(.notebook-reader .notebook-header h2,.notebook-reader .personal-reading-heading,.experience-dialog #experience-dialog-title,.experience-dialog-responsibilities h3){color:var(--text-dark)}
+html[data-mode=dark] :is(.notebook-reader .notebook-header p,.notebook-reader .notebook-paper p,.notebook-reader .notebook-footer span,.experience-dialog .experience-dialog-intro,.experience-dialog-responsibilities p){color:var(--muted-dark)}
+html[data-mode=dark] :is(.notebook-reader .notebook-header button,.notebook-reader .notebook-footer button,.notebook-reader .notebook-paper a,.experience-dialog-top,.experience-dialog-top button,.experience-dialog-org,.experience-dialog-responsibilities section>span){color:var(--accent-dark)}
+html[data-mode=dark] .notebook-reader:not(.offscript-reader) .notebook-paper{background-image:linear-gradient(90deg,transparent 43px,#b7687955 43px,#b7687955 44px,transparent 44px),repeating-linear-gradient(transparent 0,transparent 31px,#5b4859 31px,#5b4859 32px)}
+html[data-mode=dark] .offscript-source-tray{background:#332935;color:var(--text-dark)}
+html[data-mode=dark] :is(.offscript-source-tray li,.offscript-research,.experience-dialog-responsibilities section){border-color:var(--line-dark)}
+html[data-mode=dark] :is(.offscript-source-tray summary,.offscript-keep-going h3,.offscript-keep-going button){color:var(--accent-dark)!important}
+html[data-mode=dark] .offscript-keep-going button{background:var(--panel-dark);border-color:var(--line-dark)}
+html[data-mode=dark] .offscript-citation{background:#314155;color:#d1e5ff!important}
+html[data-mode=dark] .offscript-citation>span{color:#c5d9f5}
+/* Home work and closing scene. */
+html[data-mode=dark] .professional-story{--paper:var(--paper-dark);--ink:var(--text-dark);--wine:var(--accent-dark);--muted:var(--muted-dark)}
+html[data-mode=dark] :is(.professional-story .pro-intro,.live-mobile-edition .lm-intro,.professional-story .pro-footer,.live-mobile-edition .att-footer){background:var(--paper-dark);color:var(--muted-dark)}
+html[data-mode=dark] :is(.professional-story .pro-intro-grid .lm-inline-headline,.live-mobile-edition .lm-intro .lm-inline-headline,.lm-practice h3,.live-mobile-edition .lm-intro .lm-small-lead){color:var(--text-dark)}
+html[data-mode=dark] :is(.lm-intro p,.lm-practice p,.pro-practice-nav button,.lm-output,.lm-inline-symbol){color:var(--muted-dark)}
+html[data-mode=dark] .pro-practice-nav button[aria-pressed=true]{color:#fff6ee}
+html[data-mode=dark] .work-illustration{background:#302530}
+html[data-mode=dark] :is(.work-illustration-top,.work-note-caption){color:var(--muted-dark)}
+html[data-mode=dark] .work-note{background:#f8f3e7;color:#38202b}
+html[data-mode=dark] .handwritten-intro{background:var(--deep-dark);color:var(--accent-dark)}
+html[data-mode=dark] .handwritten-skip{color:var(--accent-dark)}
+/* Form fields and validation messages must remain legible, including native date selects. */
+html[data-mode=dark] body .contact-room.contact-editorial{background:var(--paper-dark)!important;color:var(--text-dark)!important}
+html[data-mode=dark] .contact-editorial :is(.contact-room-heading h2,.contact-success h2){color:var(--text-dark)}
+html[data-mode=dark] .contact-editorial :is(#contact-intro,.contact-email-option,.contact-success p,.contact-room-heading>p:not(.contact-kicker)){color:var(--muted-dark)}
+html[data-mode=dark] .contact-editorial :is(.contact-close,.contact-kicker,.form-field label,.form-field label span,.select-wrap::after,.contact-email-option a,.contact-side-detail a,.contact-side-detail span,.contact-back-link,.contact-success a,.success-mark){color:var(--accent-dark)!important}
+html[data-mode=dark] .contact-editorial .contact-close{background:var(--panel-dark);border-color:var(--line-dark)}
+html[data-mode=dark] .contact-editorial :is(.form-field input,.form-field textarea,.form-field select,.form-field select option){background:var(--panel-dark);color:var(--text-dark);border-color:#896b7d}
+html[data-mode=dark] .contact-editorial :is(.form-field input,.form-field textarea,.form-field select):focus{background:#302533;border-color:var(--accent-dark);outline-color:var(--accent-dark)}
+html[data-mode=dark] .contact-editorial :is(input,textarea)::placeholder{color:#bda9b6}
+html[data-mode=dark] .contact-editorial :is(.contact-form-area,.contact-side-detail){border-color:var(--line-dark)}
+html[data-mode=dark] .contact-editorial .form-error{background:#502838;color:#ffe2e6;border-color:#ad637a}
+html[data-mode=dark] .calendar-booking-body,html[data-mode=dark] .calendar-booking-body iframe{color-scheme:light}
+/* Responsive home uses a separate editorial layout; match its colours too. */
+html[data-mode=dark] .live-mobile-edition{--att-cream:var(--paper-dark);--att-ink:var(--text-dark);--att-wine:var(--accent-dark);background:var(--paper-dark);color:var(--text-dark)}
+html[data-mode=dark] .live-mobile-edition .att-operations{background:#2b232d;color:var(--text-dark)}
+html[data-mode=dark] .live-mobile-edition :is(.att-operations h2,.att-intro-copy strong,.lm-practice h3,.att-footer-name){color:var(--text-dark)}
+html[data-mode=dark] .live-mobile-edition :is(.att-intro-copy>p,.att-desk-caption,.lm-practice p,.lm-output,.att-footer>span,.att-footer>a:last-child){color:var(--muted-dark)}
+html[data-mode=dark] .live-mobile-edition .att-note p{color:#301d27}
+html[data-mode=dark] .live-mobile-edition .lm-practice{border-color:var(--line-dark)}
+html[data-mode=dark] .live-mobile-edition .lm-note-selected{outline-color:var(--accent-dark)}
+html[data-mode=dark] .side-page .side-inner .library-shelf-heading h2{color:var(--text-dark)}
+html[data-mode=dark] .offscript-source-tray li :is(strong,small,.source-number,svg){color:var(--muted-dark)}
+html[data-mode=dark] .offscript-source-tray li a{color:var(--text-dark)!important}
+html[data-mode=dark] .notebook-reader.offscript-reader .notebook-paper{color:var(--text-dark)}
+html[data-mode=dark] .contact-editorial .select-wrap::after{color:var(--accent-dark)}
+html[data-mode=dark] .calendar-booking-body{color:#431c30}
+html[data-mode=dark] .calendar-booking-body p{color:#65525b}
+html[data-mode=dark] .yaoi-cover-fallback{color:#431c30}
+html[data-mode=dark] .drama-poster>strong{color:#431c30}
+html[data-mode=dark] .notebook-progress{background:var(--line-dark)}
+html[data-mode=dark] .notebook-progress span{background:var(--accent-dark)}
+html[data-mode=dark] :is(.theme-toggle,.about-word,.venture-notes summary,.speaker-resource-links a,.things-tile,.library-book):focus-visible{outline-color:var(--accent-dark)}
+@media(max-width:719px){html[data-mode=dark] .notebook-reader:not(.offscript-reader) .notebook-paper{background-image:linear-gradient(90deg,transparent 20px,#b7687955 20px,#b7687955 21px,transparent 21px),repeating-linear-gradient(transparent 0,transparent 27px,#5b4859 27px,#5b4859 28px)}}
+
+/* Original route palettes are kept unless the visitor explicitly changes that page. */
+html[data-mode=original] .ascii-header .theme-toggle{color:#e9b2c7}
+html[data-mode=original] .handwritten-intro{background:#f3efe5;color:#70283f}
+/* Keep the alternate light hero readable: portrait is a distinct upper scene, not text wallpaper. */
+html[data-hero-mode=light] .ascii-portrait{opacity:1}
+@media(max-width:649px){
+ .ascii-stage .ascii-art{height:57%}
+ html[data-hero-mode=dark] .ascii-stage .ascii-shade{background:linear-gradient(180deg,#090b0c88 0%,transparent 12%,transparent 27%,#090b0c35 38%,#090b0cdd 51%,#090b0c 64%),linear-gradient(90deg,#090b0c33,transparent 16%,transparent 84%,#090b0c33)}
+ html[data-hero-mode=light] .ascii-stage .ascii-shade{background:linear-gradient(180deg,#f3efe5aa 0%,transparent 12%,transparent 27%,#f3efe540 34%,#f3efe5e8 47%,#f3efe5 59%)}
+ .ascii-stage .ascii-composition{isolation:isolate}
+ html[data-hero-mode=dark] .ascii-stage .ascii-copy p{color:#dfd5da}
+}
+
+/* Light-mode portrait is an independent coloured ASCII illustration. */
+html[data-hero-mode=light] .ascii-stage .ascii-shade{background:linear-gradient(90deg,#f3efe5 0%,#f3efe5 25%,#f3efe5a8 39%,transparent 56%),linear-gradient(180deg,#f3efe540 0%,transparent 15%,transparent 81%,#f3efe5 100%)}
+@media(max-width:649px){
+ html[data-hero-mode=light] .ascii-stage .ascii-art{top:64px;height:43%;left:0;right:0}
+ html[data-hero-mode=light] .ascii-stage .ascii-shade{background:linear-gradient(180deg,#f3efe5 0%,#f3efe500 14%,#f3efe500 33%,#f3efe544 40%,#f3efe5 53%)}
+}
