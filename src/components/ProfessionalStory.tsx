@@ -50,7 +50,7 @@ function DesktopProfessionalStory({onOpenContact}:Props){
     <IntroHeading/>
     <div className="pro-prose"><IntroCopy/></div>
    </div>
-   <div className="practice-desktop"><div className="pro-label"><span>✳</span><span>HOW I THINK</span></div><h2 className="wf-desktop-heading">A closer look at my work.</h2><WorkFolders/></div>
+   <div className="practice-desktop"><div className="pro-label"><span>✳</span><span>THE WORK FILES</span></div><h2 className="wf-desktop-heading">A closer look at my work.</h2><WorkFolders/></div>
   </section>
   <section className="pro-section pro-career" id="experience">
    <div className="pro-label"><span>02</span><span>EXPERIENCE / THE LONG VERSION</span></div>
@@ -75,7 +75,7 @@ function MobileProfessionalStory({onOpenContact}:Props){
  <div className="att-section-note att-reveal"><span>01 / THE WORK BEHIND THE WORK</span><span className="att-hand">the work in between.</span></div>
  <div className="att-intro-copy att-reveal"><IntroHeading/><IntroCopy/></div>
  </section>
- <section className="att-section att-operations lm-work"><div className="att-ops-heading att-reveal"><span className="att-eyebrow">HOW I THINK</span><h2>A closer look at <em>my work.</em></h2></div>
+ <section className="att-section att-operations lm-work"><div className="att-ops-heading att-reveal"><span className="att-eyebrow">THE WORK FILES</span><h2>A closer look at <em>my work.</em></h2></div>
  <WorkFolders/>
  </section>
  <section className="att-section lm-experience" id="experience"><div className="att-reveal"><span className="att-eyebrow">02 / EXPERIENCE / THE LONG VERSION</span><h2>Where I’ve<br/><em>done the work.</em></h2><p>Not just the titles, but what I was responsible for and how I approached it.</p><a className="att-text-link" href="/Aisha_Onola_CV.pdf" target="_blank" rel="noopener">Download my résumé <ArrowIcon/></a></div>
