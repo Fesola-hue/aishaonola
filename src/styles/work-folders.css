@@ -108,3 +108,8 @@
 .wf-folder-hint svg{flex:none;transform:translateY(5px)}
 html[data-mode=dark] .wf-folder-hint{color:#e9abc5}
 @media(max-width:600px){.wf-folder-hint{font-size:21px;margin:0 6px 2px 0}.wf-folder-hint svg{width:44px;height:32px}}
+/* Point up from below each folder to its actual front-panel button. */
+.wf-item .wf-folder-hint{justify-content:flex-end;margin:2px 18px 0 0;gap:3px;min-height:34px}
+.wf-item .wf-folder-hint svg{transform:none;width:46px;height:34px}
+.wf-item .wf-folder-hint span{transform:rotate(-3deg)}
+@media(max-width:600px){.wf-item .wf-folder-hint{margin-right:17px;font-size:21px;min-height:34px}}

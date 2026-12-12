@@ -73,7 +73,6 @@ export function WorkFolders(){
  useEffect(()=>{const el=scrollRef.current;if(!el)return;el.scrollTop=0;setProgress(0);const observer=new ResizeObserver(updateProgress);observer.observe(el);const frame=requestAnimationFrame(updateProgress);return()=>{observer.disconnect();cancelAnimationFrame(frame)}},[reading]);
  return <div className="work-folders">
   <p className="wf-note">A few stories from the businesses I’ve worked in and the things I’ve built independently.</p>
-  <p className="wf-handnote wf-folder-hint"> <span>{opened===null?"tap a folder to open the files!":"tap a file to read its story!"}</span><svg aria-hidden="true" width="53" height="38" viewBox="0 0 53 38" fill="none"><path d="M49 4C42 18 27 26 6 29M6 29L16 18M6 29L19 34" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round"/></svg></p>
   <div className="wf-grid">
   {folders.map((item,i)=><div className={`wf-item wf-${item.tone}${opened===i?" wf-open":""}`} key={item.title}>
     <div className="wf-shell">
@@ -88,6 +87,7 @@ export function WorkFolders(){
        <span><strong>{item.title}</strong><small>{item.description}</small></span><span className="wf-open-icon" aria-hidden="true">{opened===i?"−":"+"}</span>
       </button>
     </div>
+    <p className="wf-handnote wf-folder-hint"><span>{opened===i?"tap again to close":"tap here to open!"}</span><svg aria-hidden="true" width="46" height="34" viewBox="0 0 46 34" fill="none"><path d="M3 29C20 31 33 20 34 4M34 4L24 12M34 4L43 14" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round"/></svg></p>
   </div>)}
   </div>
   {story&&folder&&reading&&next&&<dialog className="wf-reader" data-reader-theme={theme} ref={dialog} aria-labelledby="wf-story-title" onCancel={e=>{e.preventDefault();setReading(null)}} onClick={e=>{if(e.target===e.currentTarget)setReading(null)}}>
