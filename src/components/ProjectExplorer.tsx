@@ -37,7 +37,7 @@ export function ProjectExplorer() {
               onFocus={() => setPreviewIndex(index)}
               onBlur={() => setPreviewIndex(null)}
               onClick={() => setSelectedIndex(index)}
-            ><span>{String(index + 1).padStart(2, "0")}</span><b>{project.name}</b><i aria-hidden="true">{selected ? "→" : "↘"}</i></button>
+            ><span>{String(index + 1).padStart(2, "0")}</span><b>{project.name}</b><i aria-hidden="true">{selected ? "→" : "↘︎"}</i></button>
           );
         })}
       </div>

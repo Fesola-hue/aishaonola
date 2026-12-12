@@ -51,7 +51,7 @@ export function AppearanceStage() {
                               key={resource.kind}
                               {...(resource.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                             >
-                              <span className="appearance-resource-label">{resource.label} <span aria-hidden="true">↗</span></span>
+                              <span className="appearance-resource-label">{resource.label} <span aria-hidden="true">↗︎</span></span>
                               <span className="appearance-resource-description">{resource.description}</span>
                             </a>
                           );
@@ -75,7 +75,7 @@ export function AppearanceStage() {
         </div>
       )}
 
-      {pastAppearances.length > 0 && <button className="appearance-toggle" type="button" onClick={() => setShowPast((current) => !current)}>{showPast ? "Back to upcoming" : `View past event${pastAppearances.length === 1 ? "" : "s"}`} <span aria-hidden="true">{showPast ? "↗" : "↓"}</span></button>}
+      {pastAppearances.length > 0 && <button className="appearance-toggle" type="button" onClick={() => setShowPast((current) => !current)}>{showPast ? "Back to upcoming" : `View past event${pastAppearances.length === 1 ? "" : "s"}`} <span aria-hidden="true">{showPast ? "↗︎" : "↓"}</span></button>}
     </div>
   );
 }
