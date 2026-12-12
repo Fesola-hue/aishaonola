@@ -73,6 +73,7 @@ export function WorkFolders(){
  useEffect(()=>{const el=scrollRef.current;if(!el)return;el.scrollTop=0;setProgress(0);const observer=new ResizeObserver(updateProgress);observer.observe(el);const frame=requestAnimationFrame(updateProgress);return()=>{observer.disconnect();cancelAnimationFrame(frame)}},[reading]);
  return <div className="work-folders">
   <p className="wf-note">A few stories from the businesses I’ve worked in and the things I’ve built independently.</p>
+  <p className="wf-handnote wf-folder-hint"> <span>{opened===null?"tap a folder to open the files!":"tap a file to read its story!"}</span><svg aria-hidden="true" width="53" height="38" viewBox="0 0 53 38" fill="none"><path d="M49 4C42 18 27 26 6 29M6 29L16 18M6 29L19 34" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round"/></svg></p>
   <div className="wf-grid">
   {folders.map((item,i)=><div className={`wf-item wf-${item.tone}${opened===i?" wf-open":""}`} key={item.title}>
     <div className="wf-shell">
@@ -89,7 +90,6 @@ export function WorkFolders(){
     </div>
   </div>)}
   </div>
-  <p className="wf-handnote">a little more behind each folder ↗︎</p>
   {story&&folder&&reading&&next&&<dialog className="wf-reader" data-reader-theme={theme} ref={dialog} aria-labelledby="wf-story-title" onCancel={e=>{e.preventDefault();setReading(null)}} onClick={e=>{if(e.target===e.currentTarget)setReading(null)}}>
    <div className="wf-reader-paper">
     <header className="wf-reader-top"><span>WORK NOTES / {folder.title}</span><div className="wf-reader-actions"><button type="button" onClick={()=>setTheme(theme==="light"?"dark":"light")} aria-label={theme==="light"?"Switch to dark reading mode":"Switch to light reading mode"}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">{theme==="light"?<path d="M20 15a8.5 8.5 0 0 1-11-11A8.5 8.5 0 1 0 20 15Z"/>:<><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></>}</svg></button><button type="button" onClick={()=>setReading(null)} aria-label="Close story">×</button></div></header>

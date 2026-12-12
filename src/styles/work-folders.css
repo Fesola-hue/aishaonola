@@ -103,3 +103,8 @@
 .wf-reader .wf-reader-footer button{display:inline;vertical-align:baseline;width:auto;padding:0;margin:0;border:0;border-radius:0;background:none;color:inherit;text-align:left;font:inherit;text-decoration:none}
 .wf-reader-footer button mark{background:var(--file);color:#392735;padding:1px 4px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .wf-reader-footer button:hover mark{filter:brightness(.96)}
+.wf-folder-hint{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin:-7px 12px 3px 0;color:#8c4d68;font-size:22px;line-height:1.15;transform:none}
+.wf-folder-hint span{transform:rotate(-3deg)}
+.wf-folder-hint svg{flex:none;transform:translateY(5px)}
+html[data-mode=dark] .wf-folder-hint{color:#e9abc5}
+@media(max-width:600px){.wf-folder-hint{font-size:21px;margin:0 6px 2px 0}.wf-folder-hint svg{width:44px;height:32px}}
