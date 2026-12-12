@@ -113,3 +113,5 @@ html[data-mode=dark] .wf-folder-hint{color:#e9abc5}
 .wf-item .wf-folder-hint svg{transform:none;width:46px;height:34px}
 .wf-item .wf-folder-hint span{transform:rotate(-3deg)}
 @media(max-width:600px){.wf-item .wf-folder-hint{margin-right:17px;font-size:21px;min-height:34px}}
+
+.wf-after-experience{margin-top:0}
