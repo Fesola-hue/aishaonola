@@ -1,8 +1,8 @@
-import {useAutoRail} from "../hooks/useAutoRail";
+import {WorkFolders} from "./WorkFolders";
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import {HandwrittenFooterQuote} from "./HandwrittenIntro";
 import "../styles/attention.css";
-import "../styles/practice-cards.css";
+
 
 const experience = [
  { number:"01", organisation:"HRA Systems", role:"Operations & Programme Lead", period:"Dec 2026 – present", intro:"After a year working alongside the founder, I stepped into a role with broader responsibility for how the company operates and how its initiatives move forward.", responsibilities:[
@@ -22,31 +22,6 @@ const experience = [
  ]}
 ];
 
-const practices = [
- {label:"01 / Research & judgement", title:"Make the unclear, clear.", copy:"I start by understanding what problem we’re actually trying to solve. I gather the relevant information, compare options and turn it into something the people making decisions can use.", output:"Research briefs · recommendations · opportunity mapping"},
- {label:"02 / Execution & coordination", title:"Give the idea a way forward.", copy:"I break priorities into workable steps, establish who owns what, identify dependencies and make sure follow-ups don’t disappear between meetings.", output:"Work plans · ownership · stakeholder follow-through"},
- {label:"03 / Systems & people", title:"Build for the next time, too.", copy:"I look for recurring friction and document the way work gets done. The goal is not more processes for their own sake, but fewer things that depend on one person remembering everything.", output:"Workflows · knowledge systems · hiring & onboarding"}
-];
-
-const questions=["What are we trying to do?","Who needs what, by when?","What’s still getting in the way?"];
-const questionLabels=["THE BRIEF","THE NEXT STEP","THE FOLLOW-THROUGH"];
-function PracticeCards(){
- const [flipped,setFlipped]=useState<boolean[]>([false,false,false]);
- const rail=useRef<HTMLDivElement>(null);
- useAutoRail(rail);
- return <div className="practice-deck" aria-label="The questions I come back to">
-  <div className="practice-deck-header"><span>THE QUESTIONS I COME BACK TO</span><span className="practice-handnote">small questions, useful answers.</span></div>
-  <div className="practice-deck-rail" ref={rail} tabIndex={0} aria-label="Swipe through the three flip cards">
-  {questions.map((question,i)=><div className={"practice-cut-card paper-"+i} key={question}>
-   <button type="button" className={"practice-flip"+(flipped[i]?" is-flipped":"")} aria-pressed={flipped[i]} aria-label={flipped[i]?question+" "+practices[i].title+" "+practices[i].copy+" "+practices[i].output+". Turn back to question.":"Reveal answer: "+question} onClick={()=>setFlipped(prev=>prev.map((v,j)=>i===j?!v:v))}>
-    <span className="practice-card-face practice-card-front" aria-hidden={flipped[i]}><span className="practice-card-index">0{i+1} / {questionLabels[i]}</span><span className="practice-card-question">{question}</span><span className="practice-card-action">TURN ME OVER <span aria-hidden="true">↻</span></span></span>
-    <span className="practice-card-face practice-card-back" aria-hidden={!flipped[i]}><span className="practice-back-question">{question}</span><strong>{practices[i].title}</strong><span className="practice-answer">{practices[i].copy}</span><span className="practice-output">{practices[i].output}</span><span className="practice-card-action">BACK TO QUESTION <span aria-hidden="true">↻</span></span></span>
-   </button>
-  </div>)}
-  </div>
-
- </div>
-}
 function IntroHeading(){return <h2 className="lm-inline-headline" aria-label="What happens between the idea and the outcome?">What happens <span className="lm-inline-symbol" aria-hidden="true"><svg viewBox="0 0 34 24" fill="none"><path d="M2 13c6-11 12 9 19-3 3-5 7-6 11-2M25 4l7 4-3 7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg></span> <em>between</em> the idea <span className="lm-inline-photo lm-inline-art" aria-hidden="true"><svg viewBox="0 0 50 32" fill="none"><rect width="50" height="32" rx="3" fill="#3e2934"/><rect x="5" y="5" width="17" height="21" rx="1" transform="rotate(-7 5 5)" fill="#f4e9d8"/><path d="M9 10h8M9 14h8M9 18h5" stroke="#725566" strokeWidth="1"/><rect x="25" y="6" width="20" height="20" rx="1" transform="rotate(7 25 6)" fill="#d2ef68"/><path d="m29 17 4 4 8-10" stroke="#43542e" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span> and the outcome?</h2>}
 function IntroCopy(){return <><p className="lm-small-lead">That’s the part of building a business I’m particularly interested in.</p><p>I work with <mark>early-stage businesses</mark> where priorities change quickly and the processes to support them are still being figured out. I’m drawn to the work of making sense of those moving parts, <mark>connecting people</mark>, and turning decisions into action.</p><p>My experience spans <mark>research</mark>, <mark>programme coordination</mark>, <mark>internal operations</mark> and people processes. I’m currently an <mark className="lm-job-highlight">Operations &amp; Programme Lead at HRA Systems</mark>, where I work across the business and its initiatives.</p></>}
 function ExperienceIndex(){
@@ -75,7 +50,7 @@ function DesktopProfessionalStory({onOpenContact}:Props){
     <IntroHeading/>
     <div className="pro-prose"><IntroCopy/></div>
    </div>
-   <div className="practice-desktop"><div className="pro-label"><span>✳</span><span>HOW I THINK</span></div><PracticeCards/></div>
+   <div className="practice-desktop"><div className="pro-label"><span>✳</span><span>HOW I THINK</span></div><h2 className="wf-desktop-heading">A closer look at my work.</h2><WorkFolders/></div>
   </section>
   <section className="pro-section pro-career" id="experience">
    <div className="pro-label"><span>02</span><span>EXPERIENCE / THE LONG VERSION</span></div>
@@ -100,8 +75,8 @@ function MobileProfessionalStory({onOpenContact}:Props){
  <div className="att-section-note att-reveal"><span>01 / THE WORK BEHIND THE WORK</span><span className="att-hand">the work in between.</span></div>
  <div className="att-intro-copy att-reveal"><IntroHeading/><IntroCopy/></div>
  </section>
- <section className="att-section att-operations lm-work"><div className="att-ops-heading att-reveal"><span className="att-eyebrow">HOW I THINK</span><h2>How that shows up <em>at work.</em></h2></div>
- <PracticeCards/>
+ <section className="att-section att-operations lm-work"><div className="att-ops-heading att-reveal"><span className="att-eyebrow">HOW I THINK</span><h2>A closer look at <em>my work.</em></h2></div>
+ <WorkFolders/>
  </section>
  <section className="att-section lm-experience" id="experience"><div className="att-reveal"><span className="att-eyebrow">02 / EXPERIENCE / THE LONG VERSION</span><h2>Where I’ve<br/><em>done the work.</em></h2><p>Not just the titles, but what I was responsible for and how I approached it.</p><a className="att-text-link" href="/Aisha_Onola_CV.pdf" target="_blank" rel="noopener">Download my résumé <ArrowIcon/></a></div>
  <ExperienceIndex/>
