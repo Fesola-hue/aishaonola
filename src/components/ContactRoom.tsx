@@ -153,7 +153,7 @@ export function ContactRoom({ isOpen, onClose, pageRef, returnFocusRef, defaultR
               <p className="contact-kicker"><span>01 / </span>{friend?"A LITTLE INTRO":speaking?"SPEAKING INVITATION":job?"WORK ENQUIRY":"GET IN TOUCH"}</p>
               <h2 id="contact-title">{friend?"Let’s be friends!":speaking?"Let’s talk about your event.":job?"Tell me about the role.":"Let’s talk."}</h2>
               <p id="contact-intro">{friend?"Tell me a little about yourself and where I can find you.":speaking?"Share the event, audience, proposed topic and date. I’ll get back to you to discuss the details.":job?"Share the role, your company and what you’re looking for. I’ll get back to you.":"Tell me what you have in mind. I’ll get back to you."}</p>
-              <div className="contact-side-detail"><span>DIRECT EMAIL</span><a href="mailto:contact@aishaonola.me">contact@aishaonola.me ↗</a></div>
+              <div className="contact-side-detail"><span>DIRECT EMAIL</span><a href="mailto:contact@aishaonola.me">contact@aishaonola.me ↗︎</a></div>
             </header>
             <div className="contact-form-area">
               <form className={`contact-form${validated ? " was-validated" : ""}`} action="https://formspree.io/f/mzeblevj" method="POST" noValidate aria-busy={submitting || undefined} onSubmit={submit}>
@@ -165,7 +165,7 @@ export function ContactRoom({ isOpen, onClose, pageRef, returnFocusRef, defaultR
                 {speaking&&<div className="form-field"><label htmlFor="contact-date">Proposed date (optional)</label><input id="contact-date" name="event_date" type="date"/></div>}
                 <div className="form-field"><label htmlFor="contact-message">{friend?"Tell me about yourself. Why should we be friends?":speaking?"Event details, audience and topic":"Your message"} <span aria-hidden="true">*</span></label><textarea id="contact-message" name="message" rows={4} required placeholder={friend?"I’m curious!":speaking?"Tell me who will be there and what you want them to take away.":"A little context goes a long way."}/></div>
                 <p className="form-error" role="alert" aria-live="assertive" tabIndex={-1} hidden={!error}>{error}</p>
-                <button className="button button-gold contact-submit" type="submit" disabled={submitting}>{submitting ? "Sending…" : friend?"Say hi ↗":"Send enquiry ↗"}</button>
+                <button className="button button-gold contact-submit" type="submit" disabled={submitting}>{submitting ? "Sending…" : friend?"Say hi ↗︎":"Send enquiry ↗︎"}</button>
                 <p className="contact-email-option">Prefer email? <a href="mailto:contact@aishaonola.me">contact@aishaonola.me</a></p>
               </form>
             </div>

@@ -45,7 +45,7 @@ export function WritingShelf() {
           </p>
         ))}
       </div>
-      <a className="text-link writing-home" href="https://read.aishaonola.me/" target="_blank" rel="noopener">Enter my writing space ↗</a>
+      <a className="text-link writing-home" href="https://read.aishaonola.me/" target="_blank" rel="noopener">Enter my writing space ↗︎</a>
     </div>
   );
 }

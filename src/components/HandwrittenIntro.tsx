@@ -108,6 +108,6 @@ export function HandwrittenIntro({onDone}:{onDone:()=>void}){
      <WrittenLine line={signature} width={120}/>
     </svg>
    </div>
-   <button className="handwritten-skip" ref={skip} onClick={finish} type="button">Skip intro <span aria-hidden="true">↗</span></button>
+   <button className="handwritten-skip" ref={skip} onClick={finish} type="button">Skip intro <span aria-hidden="true">↗︎</span></button>
  </div>
 }

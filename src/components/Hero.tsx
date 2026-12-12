@@ -29,7 +29,7 @@ export function Hero({ onOpenContact }: HeroProps) {
         <p>I build media, make sense of messy work, and ship useful things on the internet.</p>
         <div className="hero-actions">
           <a className="hero-explore-trigger" href="#built">Explore what I've built <span aria-hidden="true">↓</span></a>
-          <button className="contact-trigger hero-contact-trigger" type="button" onClick={(event) => onOpenContact(event.currentTarget)}>Have something in mind? <span aria-hidden="true">↗</span></button>
+          <button className="contact-trigger hero-contact-trigger" type="button" onClick={(event) => onOpenContact(event.currentTarget)}>Have something in mind? <span aria-hidden="true">↗︎</span></button>
         </div>
       </div>
       <a className="scroll-cue" href="#about">Scroll <span aria-hidden="true">↓</span></a>

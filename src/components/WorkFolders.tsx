@@ -80,7 +80,7 @@ export function WorkFolders(){
       <div className="wf-preview" aria-hidden={opened===i}><span>{item.files[0].name}</span><span>{item.files[1].name}</span></div>
       {opened===i&&<div className="wf-files" id={`work-files-${i}`}>
        {item.files.map((file,j)=><button key={file.name} type="button" className={`wf-file wf-file-${file.color}`} onClick={e=>{previousFocus.current=e.currentTarget;setReading({folder:i,file:j})}}>
-        <span className="wf-file-fold" aria-hidden="true"/><span className="wf-file-no">0{j+1}</span><strong>{file.name}</strong><span className="wf-file-arrow" aria-hidden="true">↗</span>
+        <span className="wf-file-fold" aria-hidden="true"/><span className="wf-file-no">0{j+1}</span><strong>{file.name}</strong><span className="wf-file-arrow" aria-hidden="true">↗︎</span>
        </button>)}
       </div>}
       <button type="button" className="wf-front" aria-expanded={opened===i} aria-controls={opened===i?`work-files-${i}`:undefined} onClick={()=>setOpened(opened===i?null:i)}>
@@ -89,7 +89,7 @@ export function WorkFolders(){
     </div>
   </div>)}
   </div>
-  <p className="wf-handnote">a little more behind each folder ↗</p>
+  <p className="wf-handnote">a little more behind each folder ↗︎</p>
   {story&&folder&&reading&&next&&<dialog className="wf-reader" data-reader-theme={theme} ref={dialog} aria-labelledby="wf-story-title" onCancel={e=>{e.preventDefault();setReading(null)}} onClick={e=>{if(e.target===e.currentTarget)setReading(null)}}>
    <div className="wf-reader-paper">
     <header className="wf-reader-top"><span>WORK NOTES / {folder.title}</span><div className="wf-reader-actions"><button type="button" onClick={()=>setTheme(theme==="light"?"dark":"light")} aria-label={theme==="light"?"Switch to dark reading mode":"Switch to light reading mode"}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">{theme==="light"?<path d="M20 15a8.5 8.5 0 0 1-11-11A8.5 8.5 0 1 0 20 15Z"/>:<><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></>}</svg></button><button type="button" onClick={()=>setReading(null)} aria-label="Close story">×</button></div></header>
@@ -98,7 +98,7 @@ export function WorkFolders(){
      <div className="wf-reading-scroll" ref={scrollRef} onScroll={updateProgress} tabIndex={0} aria-label="Story text">
       <div className="wf-reader-mast"><span>{story.category}</span><h2 id="wf-story-title">{story.title}</h2><small>BY AISHA ONOLA</small><div className="wf-story-tags" aria-label="Skills demonstrated">{story.tags.map((tag,i)=><span key={tag} className={`wf-tag wf-tag-${i}`}>#{tag}</span>)}</div></div>
       <article className="wf-reader-body">{story.paragraphs.map((p,i)=><p key={i}>{p}</p>)}</article>
-      <footer className="wf-reader-footer"><span>ALSO IN THIS FOLDER</span><button type="button" className={`wf-file-${next.color}`} onClick={()=>setReading({folder:reading.folder,file:1-reading.file})}>Read {next.title} <span aria-hidden="true">↗</span></button></footer>
+      <footer className="wf-reader-footer"><span>Also read:</span> <button type="button" className={`wf-file-${next.color}`} onClick={()=>setReading({folder:reading.folder,file:1-reading.file})}><mark>{next.title}</mark></button></footer>
      </div>
     </div>
    </div>
