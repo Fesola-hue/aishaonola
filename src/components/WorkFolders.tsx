@@ -82,6 +82,14 @@ export function WorkFolders(){
        {item.files.map((file,j)=><button key={file.name} type="button" className={`wf-file wf-file-${file.color}`} onClick={e=>{previousFocus.current=e.currentTarget;setReading({folder:i,file:j})}}>
         <span className="wf-file-fold" aria-hidden="true"/><span className="wf-file-no">0{j+1}</span><strong>{file.name}</strong><span className="wf-file-arrow" aria-hidden="true">↗︎</span>
        </button>)}
+       {item.tone === "rose" && (
+        <a className="wf-file wf-file-sage" href="/offscript-desk">
+         <span className="wf-file-fold" aria-hidden="true"/>
+         <span className="wf-file-no">03</span>
+         <strong>The OffScript Desk</strong>
+         <span className="wf-file-arrow" aria-hidden="true">↗︎</span>
+        </a>
+       )}
       </div>}
       <button type="button" className="wf-front" aria-expanded={opened===i} aria-controls={opened===i?`work-files-${i}`:undefined} onClick={()=>setOpened(opened===i?null:i)}>
        <span><strong>{item.title}</strong><small>{item.description}</small></span><span className="wf-open-icon" aria-hidden="true">{opened===i?"−":"+"}</span>
