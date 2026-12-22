@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The OffScript Desk | Aisha Onola</title>
   <meta name="description" content="How Aisha Onola prepared a publication she ran herself to become the work of a team.">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://aishaonola.me/offscript-desk">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The OffScript Desk | Aisha Onola">
@@ -21,8 +21,7 @@
 <style>
 :root {
   color-scheme: light;
-  --canvas: #151416;
-  --paper: #faf9f6;
+  --paper: #fff;
   --ink: #29262a;
   --muted: #6b6268;
   --line: #e3dde0;
@@ -32,14 +31,13 @@
   --beam-end: #916331;
   --beam-track: #d6bcc5;
   --heading: "Redaction 35", Georgia, serif;
-  background: var(--canvas);
+  background: var(--paper);
   color: var(--ink);
   font: 400 1rem/1.65 "Instrument Sans", system-ui, sans-serif;
 }
 :root[data-mode="dark"] {
   color-scheme: dark;
-  --canvas: #101012;
-  --paper: #19171b;
+  --paper: #19141b;
   --ink: #f0eaed;
   --muted: #c1b5bd;
   --line: #3c343d;
@@ -229,6 +227,8 @@ footer {
     function refreshThemeLabel() {
       const nextMode = root.dataset.mode === "dark" ? "light" : "dark";
       themeButton.setAttribute("aria-label", "Switch to " + nextMode + " mode");
+      const paper = getComputedStyle(root).getPropertyValue("--paper").trim();
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", paper);
     }
     refreshThemeLabel();
     themeButton.addEventListener("click", () => {
