@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The OffScript Desk | Aisha Onola</title>
   <meta name="description" content="How Aisha Onola prepared a publication she ran herself to become the work of a team.">
-  <meta name="theme-color" content="#f5f1e8">
+  <meta name="theme-color" content="#faf9f6">
   <link rel="canonical" href="https://aishaonola.me/offscript-desk">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The OffScript Desk | Aisha Onola">
@@ -17,146 +17,146 @@
   <link rel="icon" href="/favicon.svg?v=roles" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
 <style>
 :root {
   color-scheme: light;
-  --paper: #f3efe5;
-  --file: #faf6ed;
-  --ink: #392731;
+  --canvas: #151416;
+  --paper: #faf9f6;
+  --ink: #29262a;
+  --muted: #6b6268;
+  --line: #e3dde0;
   --accent: #70283f;
-  --line: #cdb9be;
-  --hero: #431c30;
-  --hero-ink: #fbf1e5;
-  --muted: #6f505e;
-  --shadow: #431c3020;
-  --blue: #e0e7ef;
-  --yellow: #f0e0ab;
-  --rose: #efdce4;
-  --mono: "JetBrains Mono", monospace;
-  --serif: "Instrument Serif", Georgia, serif;
-  background: var(--paper);
-  color: var(--ink);
-  font: 400 1rem/1.6 "Instrument Sans", system-ui, sans-serif;
-}
-:root[data-mode="dark"] {
-  color-scheme: dark;
-  --paper: #19141b;
-  --file: #231e25;
-  --ink: #f1e5e9;
-  --accent: #edb1ca;
-  --line: #5e4654;
-  --muted: #d1b8c3;
-  --shadow: #0005;
-  --blue: #364254;
-  --yellow: #493e2b;
-  --rose: #442b3b;
-}
-* { box-sizing: border-box; }
-body, figure, h1, h2, h3, p { margin: 0; }
-a { color: inherit; text-underline-offset: .2em; }
-button { font: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.wrap { width: min(100% - clamp(2rem, 8vw, 7rem), 69rem); margin-inline: auto; }
-.skip { position: fixed; translate: 0 -150%; z-index: 5; padding: .5rem 1rem; background: var(--file); }
-.skip:focus { translate: 0; }
-.site-nav { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; color: var(--accent); }
-.wordmark { font: 400 2rem/1 var(--serif); letter-spacing: -.06em; text-decoration: none; }
-.nav-tools { display: flex; align-items: center; gap: 1rem; }
-.nav-tools a, .eyebrow, .byline, figcaption, .tabs, footer, .handover-note h3 { font: 500 .72rem/1.4 var(--mono); }
-.theme { border: 1px solid var(--line); border-radius: 50%; width: 2.55rem; height: 2.55rem; display: grid; place-items: center; background: transparent; color: inherit; cursor: pointer; }
-.theme svg { width: 1.1rem; height: 1.1rem; }
-.theme .sun, [data-mode="dark"] .theme .moon { display: none; }
-[data-mode="dark"] .theme .sun { display: block; }
-.hero { background: var(--hero); color: var(--hero-ink); overflow: hidden; }
-.hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(2.1rem, 5vw, 4.75rem); }
-.eyebrow { text-transform: uppercase; letter-spacing: .065em; color: #ebbacb; }
-h1 { font: 400 clamp(3.65rem, 8vw, 7.15rem)/.83 var(--serif); letter-spacing: -.045em; margin-block: 1.3rem 1.15rem; }
-h1 em { display: block; font-weight: inherit; color: #edbbcb; }
-.standfirst { max-width: 34ch; font-size: clamp(1.05rem, 1.6vw, 1.24rem); line-height: 1.45; }
-.byline { margin-top: 1.1rem; }
-.cover, .evidence { min-width: 0; }
-.cover { background: #f7eadc; color: #431c30; padding: .7rem .7rem 0; box-shadow: .55rem .65rem 0 #250f1c; transform: rotate(2deg); }
-figure a { display: block; overflow: hidden; }
-figure a:focus-visible { outline-color: #ce799c; outline-offset: 3px; }
-figure img { width: 100%; height: auto; display: block; }
-figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; padding-block: .55rem .65rem; }
-figcaption span { font-size: .95rem; }
-.docket { margin-top: clamp(1rem, 3vw, 2rem); }
-.tabs { display: flex; align-items: end; gap: .28rem; }
-.tabs a { position: relative; display: grid; place-items: center; min-height: 2.75rem; text-align: center; padding: .5rem clamp(.45rem, 1.4vw, 1rem); border: 1px solid var(--line); border-bottom: 0; border-radius: .55rem .55rem 0 0; background: var(--rose); text-decoration: none; }
-.tabs a:nth-child(2) { background: var(--blue); }
-.tabs a:nth-child(3) { background: var(--yellow); }
-.tabs a:hover { text-decoration: underline; }
-.tabs a:focus-visible { z-index: 1; }
-.file { border: 1px solid var(--line); background: var(--file); box-shadow: .35rem .45rem 0 var(--shadow); padding-inline: clamp(1rem, 5vw, 4.5rem); }
-.chapter { padding-block: clamp(1.65rem, 4.2vw, 3.65rem); scroll-margin-top: 1rem; }
-.chapter + .chapter { border-top: 1px solid var(--line); }
-.chapter h2 { color: var(--accent); font: 400 clamp(2.25rem, 4.8vw, 4.25rem)/.95 var(--serif); letter-spacing: -.035em; margin-bottom: .8rem; }
-.chapter p { font-size: clamp(1rem, 1.4vw, 1.125rem); line-height: 1.65; }
-.opening { max-width: 44rem; }
-.spread, .handover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.3rem, 5vw, 3.6rem); align-items: center; }
-.evidence { padding: .66rem .66rem 0; border: 1px solid var(--line); box-shadow: .25rem .3rem 0 var(--shadow); background: var(--blue); }
-.evidence.yellow { background: var(--yellow); }
-.schedules .evidence { grid-column: 1; grid-row: 1; }
-.schedules .chapter-copy { grid-column: 2; }
-.handover-note { padding: 1.15rem 1.25rem; background: var(--rose); border: 1px solid var(--line); transform: rotate(-1.4deg); box-shadow: .25rem .35rem 0 var(--shadow); }
-.handover-note h3 { color: var(--accent); text-transform: uppercase; letter-spacing: .045em; }
-.handover-note ul { padding-left: 1.1rem; margin: .55rem 0 0; }
-.handover-note li + li { margin-top: .25rem; }
-.closing p { max-width: 65ch; }
-.closing p + p { margin-top: 1em; }
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.75rem 3rem; color: var(--accent); }
-.image-viewer { border: 1px solid var(--line); padding: 2.65rem .75rem .75rem; background: var(--file); width: min(calc(100vw - 1.5rem), 70rem); max-height: 94dvh; }
-.image-viewer::backdrop { background: #170a14dc; }
-.image-viewer img { display: block; width: 100%; max-height: 80dvh; object-fit: contain; }
-.close-image { position: absolute; top: .3rem; right: .55rem; font-size: 1.7rem; line-height: 1; background: transparent; color: var(--accent); border: 0; min-height: 2rem; min-width: 2rem; cursor: pointer; }
-@media (max-width: 760px) {
-  .hero-layout, .spread, .handover { grid-template-columns: minmax(0, 1fr); }
-  .hero-layout { gap: 1.7rem; }
-  .cover { width: min(100%, 25rem); margin-inline: auto; transform: rotate(1.25deg); }
-  .schedules .evidence, .schedules .chapter-copy { grid-row: auto; grid-column: auto; }
-  .desktop { display: none; }
-  .tabs a { flex: 1; }
-  .handover-note { transform: rotate(-.65deg); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-  .cover { animation: open-cover .48s ease-out both; }
-  @keyframes open-cover { from { opacity: 0; translate: 0 .45rem; } to { opacity: 1; translate: 0; } }
-}
-
-/* A narrow, continuous reading column against the portfolio’s dark canvas. */
-.reading-stage { background: #19141b; padding-block: clamp(1rem, 4vw, 2.5rem) 0; }
-.docket { width: min(calc(100% - 2rem), 54rem); margin-top: 0; }
-.file {
-  position: relative;
-  padding-inline: clamp(2.35rem, 8vw, 6.75rem) clamp(1rem, 6vw, 5rem);
   --beam-start: #9e3f62;
   --beam-mid: #b27483;
   --beam-end: #916331;
   --beam-track: #d6bcc5;
+  --heading: "Redaction 35", Georgia, serif;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 400 1rem/1.65 "Instrument Sans", system-ui, sans-serif;
 }
-[data-mode="dark"] .file {
+:root[data-mode="dark"] {
+  color-scheme: dark;
+  --canvas: #101012;
+  --paper: #19171b;
+  --ink: #f0eaed;
+  --muted: #c1b5bd;
+  --line: #3c343d;
+  --accent: #efb0c8;
   --beam-start: #f0b3ce;
   --beam-mid: #ce86ab;
   --beam-end: #f4cc8c;
   --beam-track: #6f4e61;
 }
-#desk-beam { position: absolute; inset: 0 auto 0 clamp(.75rem, 3vw, 2.5rem); width: 16px; pointer-events: none; }
-.chapter { max-width: 42rem; margin-inline: auto; }
-.chapter h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
-.chapter p { max-width: 64ch; }
-.spread, .handover { display: block; }
-.spread .evidence { margin-block: .95rem 1.15rem; }
-.handover-note { margin-top: 1.2rem; transform: rotate(-.85deg); }
-h1 { font: 700 clamp(2.6rem, 6.8vw, 5.65rem)/.91 "Oxanium", "Instrument Sans", system-ui, sans-serif; letter-spacing: -.045em; }
-h1 em { font-style: normal; }
-footer { color: #e9b8cd; }
-footer a:focus-visible { outline-color: currentColor; }
-@media (max-width: 760px) {
-  .docket { width: calc(100% - 1.25rem); }
-  .tabs a { font-size: .67rem; }
+* { box-sizing: border-box; }
+body, figure, h1, h2, p { margin: 0; }
+a { color: inherit; text-underline-offset: .22em; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.skip {
+  position: fixed;
+  top: .5rem;
+  left: .5rem;
+  translate: 0 calc(-100% - 1rem);
+  z-index: 2;
+  padding: .5rem 1rem;
+  background: var(--paper);
+}
+.skip:focus { translate: 0; }
+.reading-page {
+  width: min(calc(100% - 3rem), 49rem);
+  margin: clamp(1rem, 3vw, 2rem) auto;
+  padding: 0 clamp(1.6rem, 7vw, 4.75rem);
+  background: var(--paper);
+}
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.65rem;
+  border-bottom: 1px solid var(--line);
+}
+.wordmark { font: 400 1.4rem/1 var(--heading); color: var(--accent); text-decoration: none; }
+.nav-tools { display: flex; align-items: center; gap: .9rem; }
+.nav-tools a, footer { font-size: .8rem; color: var(--muted); }
+.theme {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.theme:hover { background: var(--line); color: var(--ink); }
+.theme svg { width: 1.1rem; height: 1.1rem; }
+.theme .sun, [data-mode="dark"] .theme .moon { display: none; }
+[data-mode="dark"] .theme .sun { display: block; }
+#article { padding-top: clamp(1.35rem, 3vw, 2rem); }
+#desk-chapters { position: relative; }
+#desk-beam {
+  position: absolute;
+  inset: 0 auto 0 -1.5rem;
+  width: 16px;
+  pointer-events: none;
+}
+.case-label {
+  display: inline-block;
+  padding: .16rem .58rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  color: var(--muted);
+  font-size: .72rem;
+}
+h1 { font: 400 clamp(1.75rem, 4.5vw, 2.35rem)/1.14 var(--heading); margin-top: .55rem; }
+.standfirst { margin-top: .42rem; color: var(--muted); font-size: 1rem; }
+.byline { margin-top: .57rem; color: var(--muted); font-size: .79rem; }
+figure { margin-top: 1rem; }
+figure a { display: block; border-radius: .35rem; }
+figure img { display: block; width: 100%; height: auto; border-radius: inherit; }
+figcaption { margin-top: .4rem; color: var(--muted); font-size: .75rem; }
+.chapter { margin-top: 1.8rem; }
+.chapter h2 { font: 400 1.42rem/1.2 var(--heading); margin-bottom: .55rem; }
+.chapter p { font-size: clamp(1rem, 1.5vw, 1.075rem); line-height: 1.68; }
+.chapter p + p, figure + p { margin-top: 1rem; }
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  margin-top: 2rem;
+  padding-block: 1rem 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.image-viewer {
+  border: 1px solid var(--line);
+  padding: 2.65rem .65rem .65rem;
+  background: var(--paper);
+  width: min(calc(100vw - 1.5rem), 70rem);
+  max-height: 94dvh;
+}
+.image-viewer::backdrop { background: #111015dc; }
+.image-viewer img { display: block; width: 100%; max-height: 80dvh; object-fit: contain; }
+.close-image {
+  position: absolute;
+  top: .3rem;
+  right: .55rem;
+  font-size: 1.65rem;
+  line-height: 1;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  min-height: 2rem;
+  min-width: 2rem;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .reading-page { width: 100%; margin: 0; padding-inline: 1.75rem 1.15rem; }
+  #desk-beam { left: -1.18rem; }
 }
 </style>
 <!-- desk-beam-styles -->
@@ -170,7 +170,8 @@ footer a:focus-visible { outline-color: currentColor; }
 <body>
 
 <a class="skip" href="#article">Skip to the case study</a>
-    <nav class="site-nav wrap" aria-label="Portfolio">
+<div class="reading-page">
+    <nav class="site-nav" aria-label="Portfolio">
       <a class="wordmark" href="/" aria-label="Aisha Onola home">aisha.</a>
       <div class="nav-tools">
         <a href="/writing">← Writings</a>
@@ -181,41 +182,28 @@ footer a:focus-visible { outline-color: currentColor; }
       </div>
     </nav>
 <main id="article">
-  <article>
-    <header class="hero">
-      <div class="hero-layout wrap">
-        <div class="hero-copy">
-          <p class="eyebrow">The Work Files / Operations case study</p>
-          <h1>The OffScript <em>Desk.</em></h1>
-          <p class="standfirst">What it took to turn a publication I ran myself into one a team could run together.</p>
-          <p class="byline">By Aisha Onola</p>
-        </div>
-        <figure class="cover">
-          <a href="/offscript-desk/cover.jpg"><img src="/offscript-desk/cover.jpg" width="1536" height="864" alt="The OffScript Desk case study cover, with the workspace home and handbook side by side."></a>
-          <figcaption>Inside Desk <span>↗</span></figcaption>
-        </figure>
-      </div>
+  <article id="desk-chapters">
+    <div id="desk-beam" aria-hidden="true"></div>
+    <header class="article-heading">
+      <p class="case-label">Case study</p>
+      <h1>The OffScript Desk</h1>
+      <p class="standfirst">What it took to turn a publication I ran myself into one a team could run together.</p>
+      <p class="byline">By Aisha Onola</p>
     </header>
-    <div class="reading-stage"><div class="wrap docket">
-      <nav class="tabs" aria-label="Case study chapters">
-        <a href="#starting-point">The starting point</a>
-        <a href="#team">How the team works</a>
-        <a href="#handover">When someone leaves</a>
-      </nav>
-      <div class="file" id="desk-chapters">
-        <div id="desk-beam" aria-hidden="true"></div>
+    <figure>
+      <a href="/offscript-desk/cover.jpg"><img src="/offscript-desk/cover.jpg" width="1536" height="864" alt="The OffScript Desk case study cover, with the workspace home and handbook side by side."></a>
+    </figure>
         <section class="chapter opening" id="starting-point">
-          <h2>Seven issues in.</h2>
           <p>For seven issues, I was the person who knew why a pitch was on hold, who was waiting for a reply and what still had to happen before the next issue could go out. Then I started putting together a founding team. I could give everyone something to do and still end up being the person they had to ask before they could do it.</p>
         </section>
-        <section class="chapter spread" id="team">
-          <h2>Three teams,<br class="desktop"> one publication.</h2>
-          <figure class="evidence blue"><a href="/offscript-desk/three-teams.jpg"><img src="/offscript-desk/three-teams.jpg" width="1536" height="864" loading="lazy" alt="Three teams, one publication. Editorial, Social and Design, and Community and Partnerships have their own spaces and shared channels to coordinate."></a><figcaption>How the three teams share information <span>↗</span></figcaption></figure>
+        <section class="chapter" id="team">
+          <h2>Three teams, one publication.</h2>
+          <figure class="article-image"><a href="/offscript-desk/three-teams.jpg"><img src="/offscript-desk/three-teams.jpg" width="1536" height="864" loading="lazy" alt="Three teams, one publication. Editorial, Social and Design, and Community and Partnerships have their own spaces and shared channels to coordinate."></a><figcaption>How the three teams share information</figcaption></figure>
           <p>Desk grew out of the tracker I used for outreach. The useful part of that tracker was being able to go back and see where a conversation had ended. I wanted that across The OffScript. A writer should be able to read how we judge a pitch before sending one. Social &amp; Design should be able to tell when a story is ready to plan around. And whoever picks up a partnership should know what we’ve already promised.</p>
         </section>
-        <section class="chapter spread schedules">
+        <section class="chapter">
           <h2>One deadline, different schedules.</h2>
-          <figure class="evidence yellow"><a href="/offscript-desk/shared-deadlines.jpg"><img src="/offscript-desk/shared-deadlines.jpg" width="1536" height="864" loading="lazy" alt="Shared deadlines, different schedules. The weekly calendar sits next to the self-reported availability settings."></a><figcaption>The calendar and the team’s availability <span>↗</span></figcaption></figure>
+          <figure class="article-image"><a href="/offscript-desk/shared-deadlines.jpg"><img src="/offscript-desk/shared-deadlines.jpg" width="1536" height="864" loading="lazy" alt="Shared deadlines, different schedules. The weekly calendar sits next to the self-reported availability settings."></a><figcaption>The calendar and the team’s availability</figcaption></figure>
           <p>An issue has a date. The people working on it have their own schedules. So we needed to know who had the draft, whose review it was waiting for and when that person could get to it. A weekly check-in gives someone a place to say, “I’m still waiting on a source,” while there’s time for someone to help.</p>
         </section>
         <section class="chapter handover" id="handover">
@@ -223,19 +211,14 @@ footer a:focus-visible { outline-color: currentColor; }
             <h2>The work stays.</h2>
             <p>Before inviting the team in, I tested the workspace, from sending messages to handing over work. I checked that marking a member inactive immediately cut off their access and kept their existing work with The OffScript. A person can leave, and the next person can still see where the work was left.</p>
           </div>
-          <div class="handover-note">
-            <h3>Offboarding check</h3>
-            <ul><li>Handover notes capture work in progress.</li><li>Marking someone inactive cuts off access immediately.</li><li>Existing work stays with The OffScript.</li></ul>
-          </div>
         </section>
         <section class="chapter closing" aria-label="What this changed">
           <p>For seven issues, part of my job was knowing where everything stood. Now part of my job is making sure other people can know where things stand, too. When the team sits down to put out its first issue, I want everyone to know what’s theirs to decide, where to go for help and what someone else will need from them to keep the work moving.</p><p>And yes, this is also what I do for a living. I went from Founder’s Associate to Operations &amp; Programme Lead at HRA Systems, a venture builder. A lot of that work starts with a founder saying, “We need to get this moving,” and figuring out what has to be in place for a team to actually move it. At The OffScript, I got to do that work for something I started myself.</p><p>That’s what I built Desk for. And it’s the kind of work I’d love to do with more founders who are at the point where the team needs to be able to carry more of what they’ve been carrying alone.</p>
         </section>
-      </div>
-      <footer><a href="/writing">← Back to writings</a><a href="https://www.linkedin.com/in/aishaonola">Connect on LinkedIn ↗</a></footer>
-    </div></div>
   </article>
+  <footer><a href="/writing">← Back to writings</a><a href="https://www.linkedin.com/in/aishaonola">Connect on LinkedIn ↗</a></footer>
 </main>
+</div>
 <dialog class="image-viewer" aria-label="Case study screenshot">
   <button class="close-image" type="button" aria-label="Close screenshot">×</button>
   <img alt="">

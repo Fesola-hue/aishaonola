@@ -14,7 +14,7 @@
     "build:desk": "tsc -b && vite build --config vite.desk.config.ts && node scripts/build-desk.mjs"
   },
   "dependencies": {
-    "@fontsource/oxanium": "^5.3.1",
+    "@fontsource/redaction-35": "^5.3.2",
     "clsx": "^2.1.1",
     "framer-motion": "^15.0.3",
     "react": "^19.3.0",
