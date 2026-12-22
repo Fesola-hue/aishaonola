@@ -3,3 +3,5 @@ dist/
 .vercel/
 .wrangler/
 .env*
+.desk-beam-build/
+dist-desk/

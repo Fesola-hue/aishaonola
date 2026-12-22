@@ -126,7 +126,40 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1r
   @keyframes open-cover { from { opacity: 0; translate: 0 .45rem; } to { opacity: 1; translate: 0; } }
 }
 
+/* A narrow, continuous reading column against the portfolio’s dark canvas. */
+.reading-stage { background: #19141b; padding-block: clamp(1rem, 4vw, 2.5rem) 0; }
+.docket { width: min(calc(100% - 2rem), 54rem); margin-top: 0; }
+.file {
+  position: relative;
+  padding-inline: clamp(2.35rem, 8vw, 6.75rem) clamp(1rem, 6vw, 5rem);
+  --beam-start: #9e3f62;
+  --beam-mid: #b27483;
+  --beam-end: #916331;
+  --beam-track: #d6bcc5;
+}
+[data-mode="dark"] .file {
+  --beam-start: #f0b3ce;
+  --beam-mid: #ce86ab;
+  --beam-end: #f4cc8c;
+  --beam-track: #6f4e61;
+}
+#desk-beam { position: absolute; inset: 0 auto 0 clamp(.75rem, 3vw, 2.5rem); width: 16px; pointer-events: none; }
+.chapter { max-width: 42rem; margin-inline: auto; }
+.chapter h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
+.chapter p { max-width: 64ch; }
+.spread, .handover { display: block; }
+.spread .evidence { margin-block: .95rem 1.15rem; }
+.handover-note { margin-top: 1.2rem; transform: rotate(-.85deg); }
+h1 { font: 700 clamp(2.6rem, 6.8vw, 5.65rem)/.91 "Oxanium", "Instrument Sans", system-ui, sans-serif; letter-spacing: -.045em; }
+h1 em { font-style: normal; }
+footer { color: #e9b8cd; }
+footer a:focus-visible { outline-color: currentColor; }
+@media (max-width: 760px) {
+  .docket { width: calc(100% - 1.25rem); }
+  .tabs a { font-size: .67rem; }
+}
 </style>
+<!-- desk-beam-styles -->
   <script>
     try {
       const themes = JSON.parse(localStorage.getItem("aisha-page-themes-v2") || "{}") || {};
@@ -163,30 +196,27 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1r
         </figure>
       </div>
     </header>
-    <div class="wrap docket">
+    <div class="reading-stage"><div class="wrap docket">
       <nav class="tabs" aria-label="Case study chapters">
         <a href="#starting-point">The starting point</a>
         <a href="#team">How the team works</a>
         <a href="#handover">When someone leaves</a>
       </nav>
-      <div class="file">
+      <div class="file" id="desk-chapters">
+        <div id="desk-beam" aria-hidden="true"></div>
         <section class="chapter opening" id="starting-point">
           <h2>Seven issues in.</h2>
           <p>For seven issues, I was the person who knew why a pitch was on hold, who was waiting for a reply and what still had to happen before the next issue could go out. Then I started putting together a founding team. I could give everyone something to do and still end up being the person they had to ask before they could do it.</p>
         </section>
         <section class="chapter spread" id="team">
-          <div class="chapter-copy">
-            <h2>Three teams,<br class="desktop"> one publication.</h2>
-            <p>Desk grew out of the tracker I used for outreach. The useful part of that tracker was being able to go back and see where a conversation had ended. I wanted that across The OffScript. A writer should be able to read how we judge a pitch before sending one. Social &amp; Design should be able to tell when a story is ready to plan around. And whoever picks up a partnership should know what we’ve already promised.</p>
-          </div>
+          <h2>Three teams,<br class="desktop"> one publication.</h2>
           <figure class="evidence blue"><a href="/offscript-desk/three-teams.jpg"><img src="/offscript-desk/three-teams.jpg" width="1536" height="864" loading="lazy" alt="Three teams, one publication. Editorial, Social and Design, and Community and Partnerships have their own spaces and shared channels to coordinate."></a><figcaption>How the three teams share information <span>↗</span></figcaption></figure>
+          <p>Desk grew out of the tracker I used for outreach. The useful part of that tracker was being able to go back and see where a conversation had ended. I wanted that across The OffScript. A writer should be able to read how we judge a pitch before sending one. Social &amp; Design should be able to tell when a story is ready to plan around. And whoever picks up a partnership should know what we’ve already promised.</p>
         </section>
         <section class="chapter spread schedules">
-          <div class="chapter-copy">
-            <h2>One deadline, different schedules.</h2>
-            <p>An issue has a date. The people working on it have their own schedules. So we needed to know who had the draft, whose review it was waiting for and when that person could get to it. A weekly check-in gives someone a place to say, “I’m still waiting on a source,” while there’s time for someone to help.</p>
-          </div>
+          <h2>One deadline, different schedules.</h2>
           <figure class="evidence yellow"><a href="/offscript-desk/shared-deadlines.jpg"><img src="/offscript-desk/shared-deadlines.jpg" width="1536" height="864" loading="lazy" alt="Shared deadlines, different schedules. The weekly calendar sits next to the self-reported availability settings."></a><figcaption>The calendar and the team’s availability <span>↗</span></figcaption></figure>
+          <p>An issue has a date. The people working on it have their own schedules. So we needed to know who had the draft, whose review it was waiting for and when that person could get to it. A weekly check-in gives someone a place to say, “I’m still waiting on a source,” while there’s time for someone to help.</p>
         </section>
         <section class="chapter handover" id="handover">
           <div>
@@ -203,7 +233,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1r
         </section>
       </div>
       <footer><a href="/writing">← Back to writings</a><a href="https://www.linkedin.com/in/aishaonola">Connect on LinkedIn ↗</a></footer>
-    </div>
+    </div></div>
   </article>
 </main>
 <dialog class="image-viewer" aria-label="Case study screenshot">
@@ -247,5 +277,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1r
       });
     }
 </script>
+<!-- desk-beam-script -->
 </body>
 </html>
