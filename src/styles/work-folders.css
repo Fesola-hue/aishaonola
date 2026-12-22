@@ -119,3 +119,10 @@ html[data-mode=dark] .wf-folder-hint{color:#e9abc5}
 .experience-handnote svg{flex:none}
 .experience-handnote span{font:inherit!important;transform:rotate(-2deg)}
 @media(max-width:719px){.live-mobile-edition .lm-experience .experience-handnote{font-size:21px!important;margin:21px 0 9px}}
+
+.wf-story-link {
+  color: var(--reading-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}

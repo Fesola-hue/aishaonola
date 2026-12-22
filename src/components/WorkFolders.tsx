@@ -29,6 +29,12 @@ const folders = [
  "But after publishing seven editions, I decided to pause.",
  "One of the things I had to confront was that consistently putting out a newsletter and building a sustainable media organisation were two very different challenges.",
  "During the pause, I began reconsidering what I wanted The OffScript to become. I explored other ways of presenting information, built an interactive editorial product, revisited the website and started putting together a team.",
+ {
+  before: "Putting a team together also meant working out what people would need to run the publication with me. The first thing I put in place was ",
+  label: "The OffScript Desk",
+  href: "/offscript-desk",
+  after: ". It started as an outreach tracker. Now it gives us a place to set out how we review stories, see who’s carrying what, and keep a record of a partnership conversation so someone else can pick it up. Those were some of the things I’d been carrying myself through the first seven issues."
+ },
  "I’m now exploring how the publication can extend beyond written content into community, conversations and media literacy initiatives.",
  "I’ve had to think about editorial quality, distribution, team structure, audience engagement and eventually, how the organisation could sustain itself.",
  "Building The OffScript has been an interesting complement to my professional work. I get to occupy the other side of the founder-operator relationship and experience some of the decisions I’ve helped other people navigate."
@@ -58,7 +64,7 @@ export function WorkFolders(){
  const folder=reading===null?null:folders[reading.folder];
  const isReading=reading!==null;
  const next=folder&&reading?folder.files[1-reading.file]:null;
- const minutes=story?Math.max(1,Math.ceil(story.paragraphs.join(" ").split(/\s+/).length/200)):1;
+ const minutes=story?Math.max(1,Math.ceil(story.paragraphs.map(p=>typeof p==="string"?p:p.before+p.label+p.after).join(" ").split(/\s+/).length/200)):1;
  const updateProgress=()=>{const el=scrollRef.current;if(!el)return;const max=el.scrollHeight-el.clientHeight;setProgress(max<=2?1:Math.min(1,el.scrollTop/max));};
  useEffect(()=>{if(isReading){setTheme(document.documentElement.dataset.mode==="dark"?"dark":"light");}},[isReading]);
  useEffect(()=>{
@@ -82,14 +88,6 @@ export function WorkFolders(){
        {item.files.map((file,j)=><button key={file.name} type="button" className={`wf-file wf-file-${file.color}`} onClick={e=>{previousFocus.current=e.currentTarget;setReading({folder:i,file:j})}}>
         <span className="wf-file-fold" aria-hidden="true"/><span className="wf-file-no">0{j+1}</span><strong>{file.name}</strong><span className="wf-file-arrow" aria-hidden="true">↗︎</span>
        </button>)}
-       {item.tone === "rose" && (
-        <a className="wf-file wf-file-sage" href="/offscript-desk">
-         <span className="wf-file-fold" aria-hidden="true"/>
-         <span className="wf-file-no">03</span>
-         <strong>The OffScript Desk</strong>
-         <span className="wf-file-arrow" aria-hidden="true">↗︎</span>
-        </a>
-       )}
       </div>}
       <button type="button" className="wf-front" aria-expanded={opened===i} aria-controls={opened===i?`work-files-${i}`:undefined} onClick={()=>setOpened(opened===i?null:i)}>
        <span><strong>{item.title}</strong><small>{item.description}</small></span><span className="wf-open-icon" aria-hidden="true">{opened===i?"−":"+"}</span>
@@ -105,7 +103,7 @@ export function WorkFolders(){
     <div className="wf-reading-window" data-at-start={progress<.01} data-at-end={progress>=.995}>
      <div className="wf-reading-scroll" ref={scrollRef} onScroll={updateProgress} tabIndex={0} aria-label="Story text">
       <div className="wf-reader-mast"><span>{story.category}</span><h2 id="wf-story-title">{story.title}</h2><small>BY AISHA ONOLA</small><div className="wf-story-tags" aria-label="Skills demonstrated">{story.tags.map((tag,i)=><span key={tag} className={`wf-tag wf-tag-${i}`}>#{tag}</span>)}</div></div>
-      <article className="wf-reader-body">{story.paragraphs.map((p,i)=><p key={i}>{p}</p>)}</article>
+      <article className="wf-reader-body">{story.paragraphs.map((p,i)=><p key={i}>{typeof p==="string"?p:<>{p.before}<a className="wf-story-link" href={p.href}>{p.label}</a>{p.after}</>}</p>)}</article>
       <footer className="wf-reader-footer"><span>Also read:</span> <button type="button" className={`wf-file-${next.color}`} onClick={()=>setReading({folder:reading.folder,file:1-reading.file})}><mark>{next.title}</mark></button></footer>
      </div>
     </div>
